@@ -2,7 +2,7 @@
 Contributors: feedivo
 Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.18.2
 License: GPL-2.0-or-later
