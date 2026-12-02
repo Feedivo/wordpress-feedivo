@@ -526,7 +526,6 @@
 		body.append('nonce', settings.nonce || '');
 		body.append('term', wrap.getAttribute('data-feedivo-term') || '0');
 		body.append('page', String(page));
-		body.append('overrides', wrap.getAttribute('data-feedivo-overrides') || '{}');
 
 		fetch(settings.ajaxUrl, { method: 'POST', body: body, credentials: 'same-origin' })
 			.then(function (response) { return response.json(); })

@@ -25,6 +25,8 @@ final class Feedivo_Sync {
 
 	const MAX_MEDIA_RETRIES = 3;
 
+	const CONTENT_VERSION = 2;
+
 	public static function init() {
 		add_action( self::EVENT, array( __CLASS__, 'run_slice' ) );
 		add_action( self::TICK, array( __CLASS__, 'run_slice' ) );
@@ -459,6 +461,7 @@ final class Feedivo_Sync {
 		$hash = md5(
 			wp_json_encode(
 				array(
+					self::CONTENT_VERSION,
 					$api_post['caption'] ?? '',
 					$api_post['permalink'] ?? '',
 					$api_post['type'] ?? '',
@@ -480,7 +483,8 @@ final class Feedivo_Sync {
 			)
 		);
 
-		if ( null !== $existing && ( Feedivo_Post_Type::get_data( $existing )['hash'] ?? '' ) === $hash ) {
+		if ( null !== $existing && ( Feedivo_Post_Type::get_data( $existing )['hash'] ?? '' ) === $hash
+			&& Feedivo_Media::attachments_intact( $existing ) ) {
 			wp_set_object_terms( $existing, array( $term_id ), Feedivo_Post_Type::TAXONOMY, true );
 			Feedivo_Post_Type::set_seen( $existing, $term_id, $run_id );
 			self::apply_pinned( $existing, ! empty( $api_post['pinned'] ) );
@@ -497,12 +501,14 @@ final class Feedivo_Sync {
 
 		$title = self::clean_title( $caption );
 		if ( '' === $title ) {
-			$title = sprintf(
+			$label = Feedivo_Post_Type::platform_label( $platform );
+			$when  = '' !== $gmt ? wp_date( get_option( 'date_format' ), strtotime( $gmt ) ) : '—';
+			/* translators: %s: date */
+			$title = sprintf( __( 'Post from %s', 'feedivo' ), $when );
+			if ( '' !== $label ) {
 				/* translators: 1: platform name, 2: date */
-				__( '%1$s post from %2$s', 'feedivo' ),
-				ucfirst( $platform ),
-				'' !== $gmt ? wp_date( get_option( 'date_format' ), strtotime( $gmt ) ) : '—'
-			);
+				$title = sprintf( __( '%1$s post from %2$s', 'feedivo' ), $label, $when );
+			}
 		}
 
 		$postarr = array(
@@ -512,10 +518,10 @@ final class Feedivo_Sync {
 			'post_status'  => 'story' === $subtype ? 'private' : 'publish',
 			'post_title'   => $title,
 			'post_content' => wp_kses_post( wpautop( $caption ) ),
+			'post_excerpt' => self::clean_excerpt( $caption ),
 		);
 		if ( null === $existing ) {
-
-			$postarr['post_name'] = sanitize_title( $title );
+			$postarr['post_name'] = sanitize_title( (string) preg_replace( '/\x{2026}$/u', '', $title ) );
 		}
 		if ( '' !== $gmt ) {
 			$postarr['post_date_gmt'] = $gmt;
@@ -597,11 +603,56 @@ final class Feedivo_Sync {
 		update_term_meta( $term_id, self::TERM_COVERING, array_values( array_unique( $covering ) ) );
 	}
 
-	private static function clean_title( string $caption ) {
-		$clean = (string) preg_replace( '/[\p{So}\p{Sk}\p{Cs}\p{Co}\p{Cn}\p{Cf}]+/u', '', $caption );
-		$clean = trim( (string) preg_replace( '/\s+/u', ' ', $clean ) );
+	/**
+	 * Caption without emoji and their joiners, keycaps and variation selectors,
+	 * which would otherwise end up percent-encoded in the slug.
+	 *
+	 * @param string $text Raw caption or line.
+	 * @return string
+	 */
+	private static function plain_text( string $text ) {
+		$text = (string) preg_replace( '/[\p{So}\p{Sk}\p{Cs}\p{Co}\p{Cn}\p{Cf}\p{Me}\x{FE00}-\x{FE0F}\x{E0100}-\x{E01EF}]+/u', ' ', $text );
+		$text = (string) preg_replace( '/[^\S\n]+/u', ' ', $text );
+		$text = (string) preg_replace( '/ +([!?.,;:\x{2026}])/u', '$1', $text );
 
-		return trim( wp_trim_words( $clean, 8, '' ) );
+		return trim( $text );
+	}
+
+	private static function shorten( string $text, int $max ) {
+		if ( mb_strlen( $text ) <= $max ) {
+			return $text;
+		}
+		if ( preg_match( '/^.{1,' . ( $max - 1 ) . '}(?=\s)/su', $text, $match ) ) {
+			$text = $match[0];
+		} else {
+			$text = mb_substr( $text, 0, $max - 1 );
+		}
+
+		return rtrim( $text, " \t\n,;:-" ) . "\u{2026}";
+	}
+
+	private static function clean_title( string $caption ) {
+		foreach ( preg_split( '/\R/u', self::plain_text( $caption ) ) as $line ) {
+			$line = (string) preg_replace( '/(?:\s*[#@][\p{L}\p{N}_.]+)+\s*$/u', '', $line );
+			$line = (string) preg_replace( '/^[\s\x{2022}\x{00B7}*|:;,.\-\x{2013}\x{2014}]+|[\s\x{2022}\x{00B7}*|:;,\-\x{2013}\x{2014}]+$/u', '', $line );
+			if ( ! preg_match( '/[\p{L}\p{N}]/u', $line ) ) {
+				continue;
+			}
+			if ( mb_strlen( $line ) > 70 && preg_match( '/^.{20,69}[.!?](?=\s)/su', $line, $sentence ) ) {
+				return $sentence[0];
+			}
+			return self::shorten( $line, 70 );
+		}
+
+		return '';
+	}
+
+	private static function clean_excerpt( string $caption ) {
+		$text = (string) preg_replace( '/\s+/u', ' ', self::plain_text( $caption ) );
+		$text = (string) preg_replace( '/(?:\s*[#@][\p{L}\p{N}_.]+)+\s*$/u', '', $text );
+		$text = (string) preg_replace( '/^[\s\x{2022}\x{00B7}*|\-\x{2013}\x{2014}]+|[\s\x{2022}\x{00B7}*|:;,\-\x{2013}\x{2014}]+$/u', '', $text );
+
+		return '' === $text ? '' : self::shorten( $text, 160 );
 	}
 
 	private static function sync_term( array $feed, array &$state ) {

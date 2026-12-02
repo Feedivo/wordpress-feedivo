@@ -67,6 +67,7 @@ function feedivo_uninstall_cleanup() {
 		'feedivo_sync_lock',
 		'feedivo_rewrite_version',
 		'feedivo_archive_disabled',
+		'feedivo_noindex',
 	) as $option ) {
 		delete_option( $option );
 	}

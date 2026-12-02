@@ -876,6 +876,16 @@ svg.bi {
     display: block;
 }
 
+.feedivo-single-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    margin-bottom: 1em;
+    border-radius: 10px;
+    background: #000000;
+}
+
 .feedivo-single-embed {
     position: relative;
     aspect-ratio: 16 / 9;

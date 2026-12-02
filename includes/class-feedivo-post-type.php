@@ -28,6 +28,7 @@ final class Feedivo_Post_Type {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 		add_action( 'init', array( __CLASS__, 'maybe_flush_rewrite_rules' ), 20 );
 		add_filter( 'map_meta_cap', array( __CLASS__, 'enforce_read_only' ), 10, 4 );
+		add_filter( 'attachment_fields_to_edit', array( 'Feedivo_Media', 'field_note' ), 10, 2 );
 		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( __CLASS__, 'admin_columns' ) );
 		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( __CLASS__, 'render_admin_column' ), 10, 2 );
 	}
@@ -124,7 +125,12 @@ final class Feedivo_Post_Type {
 		if ( ! in_array( $cap, array( 'edit_post', 'delete_post' ), true ) || empty( $args[0] ) ) {
 			return $caps;
 		}
-		if ( get_post_type( (int) $args[0] ) === self::POST_TYPE ) {
+		$post_type = get_post_type( (int) $args[0] );
+		if ( self::POST_TYPE === $post_type ) {
+			return array( 'do_not_allow' );
+		}
+		if ( 'delete_post' === $cap && 'attachment' === $post_type
+			&& '' !== (string) get_post_meta( (int) $args[0], Feedivo_Media::META_KEY, true ) ) {
 			return array( 'do_not_allow' );
 		}
 		return $caps;
@@ -141,7 +147,7 @@ final class Feedivo_Post_Type {
 	public static function render_admin_column( $column, $post_id ) {
 		$data = self::get_data( (int) $post_id );
 		if ( 'feedivo_platform' === $column ) {
-			echo esc_html( ucfirst( (string) ( $data['platform'] ?? '' ) ) );
+			echo esc_html( self::platform_label( (string) ( $data['platform'] ?? '' ) ) );
 		}
 		if ( 'feedivo_source' === $column ) {
 			$permalink = (string) ( $data['permalink'] ?? '' );
@@ -155,6 +161,47 @@ final class Feedivo_Post_Type {
 				echo '&mdash;';
 			}
 		}
+	}
+
+	public static function hidden_from_search() {
+		return Feedivo_Settings::noindex();
+	}
+
+	public static function platform_label( string $platform ) {
+		$labels = array(
+			'instagram' => 'Instagram',
+			'facebook'  => 'Facebook',
+			'threads'   => 'Threads',
+			'pinterest' => 'Pinterest',
+			'youtube'   => 'YouTube',
+			'website'   => 'Website',
+		);
+
+		return $labels[ $platform ] ?? '';
+	}
+
+	/**
+	 * Alt text for a post image: platform and date, never a guess at the picture.
+	 *
+	 * @param WP_Post $post Synced post.
+	 * @return string
+	 */
+	public static function image_alt( WP_Post $post ) {
+		$label = self::platform_label( (string) ( self::get_data( $post->ID )['platform'] ?? '' ) );
+		/* translators: date format (PHP date) on cards and in image alt text */
+		$date = get_the_date( __( 'j M Y', 'feedivo' ), $post );
+
+		if ( '' !== $label ) {
+			return sprintf(
+				/* translators: 1: platform name (e.g. Instagram), 2: date */
+				__( '%1$s post from %2$s', 'feedivo' ),
+				$label,
+				$date
+			);
+		}
+
+		/* translators: %s: date */
+		return sprintf( __( 'Post from %s', 'feedivo' ), $date );
 	}
 
 	public static function get_data( int $post_id ) {

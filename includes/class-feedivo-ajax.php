@@ -25,10 +25,6 @@ final class Feedivo_Ajax {
 		$term_id = isset( $_POST['term'] ) ? (int) $_POST['term'] : 0;
 		$page    = isset( $_POST['page'] ) ? max( 1, (int) $_POST['page'] ) : 1;
 
-		$raw       = isset( $_POST['overrides'] ) ? sanitize_textarea_field( wp_unslash( $_POST['overrides'] ) ) : '';
-		$overrides = json_decode( $raw, true );
-		$overrides = is_array( $overrides ) ? $overrides : array();
-
 		$renderer = new Feedivo_Renderer();
 		$term     = $renderer->resolve_term( $term_id );
 
@@ -36,7 +32,7 @@ final class Feedivo_Ajax {
 			wp_send_json_error( array( 'code' => 'unknown_feed' ), 404 );
 		}
 
-		$settings = $renderer->settings_for_term( $term, $renderer->clean_overrides( $overrides ) );
+		$settings = $renderer->settings_for_term( $term );
 		$query    = $renderer->query( $term, $settings['limit'], $page );
 
 		wp_send_json_success(

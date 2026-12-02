@@ -25,6 +25,7 @@ final class Feedivo_Admin_Page {
 		add_action( 'admin_post_feedivo_connect', array( __CLASS__, 'handle_connect' ) );
 		add_action( 'admin_post_feedivo_sync_now', array( __CLASS__, 'handle_sync_now' ) );
 		add_action( 'admin_post_feedivo_save_archive', array( __CLASS__, 'handle_save_archive' ) );
+		add_action( 'admin_post_feedivo_save_indexing', array( __CLASS__, 'handle_save_indexing' ) );
 		add_action( 'admin_post_feedivo_disconnect_integration', array( __CLASS__, 'handle_disconnect_integration' ) );
 		add_action( 'admin_post_feedivo_disconnect', array( __CLASS__, 'handle_disconnect' ) );
 		add_action( 'admin_post_feedivo_delete_data', array( __CLASS__, 'handle_delete_data' ) );
@@ -181,6 +182,17 @@ final class Feedivo_Admin_Page {
 		self::back( $disabled ? 'archive_disabled' : 'archive_enabled' );
 	}
 
+	public static function handle_save_indexing() {
+
+		self::authorize( 'feedivo_save_indexing' );
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in authorize() above.
+		$noindex = ! empty( $_POST['feedivo_noindex'] );
+		Feedivo_Settings::set_noindex( $noindex );
+
+		self::back( $noindex ? 'noindex_on' : 'noindex_off' );
+	}
+
 	public static function handle_disconnect_integration() {
 
 		self::authorize( 'feedivo_disconnect_integration' );
@@ -257,6 +269,7 @@ final class Feedivo_Admin_Page {
 				<?php self::render_integrations_card( $integrations ); ?>
 				<?php self::render_feeds_card(); ?>
 				<?php self::render_archive_card(); ?>
+				<?php self::render_indexing_card(); ?>
 				<?php self::render_sync_card( $state, $last_sync, $next_cron ); ?>
 			<?php endif; ?>
 
@@ -403,6 +416,29 @@ final class Feedivo_Admin_Page {
 		<?php
 	}
 
+	private static function render_indexing_card() {
+		?>
+		<div class="card" style="max-width: 860px;">
+			<h2><?php esc_html_e( 'Search engines', 'feedivo' ); ?></h2>
+			<p><?php esc_html_e( 'Every post also gets its own page on your site. If you do not want these pages in search results, for example because the same text is already on the social network, keep them out of search engines.', 'feedivo' ); ?></p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<?php wp_nonce_field( 'feedivo_save_indexing' ); ?>
+				<input type="hidden" name="action" value="feedivo_save_indexing">
+				<p>
+					<label>
+						<input type="checkbox" name="feedivo_noindex" value="1" <?php checked( Feedivo_Settings::noindex() ); ?>>
+						<?php esc_html_e( 'Keep post pages out of search engines', 'feedivo' ); ?>
+					</label>
+				</p>
+				<p class="description">
+					<?php esc_html_e( 'Visitors and your feeds can still open the pages. They are marked as noindex and left out of the sitemap.', 'feedivo' ); ?>
+				</p>
+				<?php submit_button( __( 'Save', 'feedivo' ), 'secondary', 'submit', false ); ?>
+			</form>
+		</div>
+		<?php
+	}
+
 	private static function render_archive_card() {
 		$disabled = Feedivo_Settings::archive_disabled();
 		$post_base = (string) apply_filters( 'feedivo_post_rewrite_slug', 'feed-posts' );
@@ -534,6 +570,8 @@ final class Feedivo_Admin_Page {
 			'purge_scheduled'         => array( 'success', __( 'Your Feedivo content is being removed in the background.', 'feedivo' ) ),
 			'archive_disabled'        => array( 'success', __( 'Archive pages turned off. The single post pages stay reachable.', 'feedivo' ) ),
 			'archive_enabled'         => array( 'success', __( 'Archive pages turned on.', 'feedivo' ) ),
+			'noindex_on'              => array( 'success', __( 'Post pages are now kept out of search engines.', 'feedivo' ) ),
+			'noindex_off'             => array( 'success', __( 'Post pages can now appear in search engines.', 'feedivo' ) ),
 		);
 
 		if ( ! isset( $map[ $code ] ) ) {

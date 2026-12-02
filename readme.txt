@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.18.3
+Stable tag: 1.19.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,10 @@ Within minutes. The plugin checks for new content every five minutes in the back
 
 No. Posts are managed in Feedivo and remain read-only in WordPress, keeping every update consistent. Change captions and filters in Feedivo.
 
+= Can I keep the post pages out of search engines? =
+
+Yes. Every post also gets its own page on your site. Under **Feedivo → Settings → Search engines** you can mark these pages as noindex and leave them out of the sitemap. Visitors and your feeds can still open them.
+
 = What happens when I remove a post or feed in Feedivo? =
 
 Posts deleted or hidden in Feedivo disappear from your website automatically. When you remove a feed, the plugin also cleans up the content and media that are no longer needed.
@@ -106,6 +110,16 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.19.0 =
+* Clearer post titles from the first line or sentence, without hashtags, mentions or leftover emoji characters.
+* Post pages get a short excerpt that themes and SEO plugins can use as a description.
+* Images in the media library get a title, description and alt text, and media added by Feedivo can no longer be deleted by mistake.
+* Missing media is downloaded again, images removed from a carousel are cleaned up, and only the image sizes the feeds need are created.
+* Post pages play downloaded videos directly.
+* New setting to keep post pages out of search engines and the sitemap.
+* Dates on English sites read like "30 Nov 2026".
+* The shortcode only takes the feed; the look always comes from your Feedivo settings.
 
 = 1.18.3 =
 * The lightbox opens above the whole page, also inside animated or moved page sections.
@@ -217,6 +231,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.19.0 =
+Clearer titles, media details and a search engine setting. Existing posts are refreshed once; the shortcode options style, columns and limit no longer apply.
 
 = 1.18.3 =
 Lightbox fixes for animated and hidden page sections; steadier layout while images load.

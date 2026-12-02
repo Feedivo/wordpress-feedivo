@@ -16,6 +16,7 @@ final class Feedivo_Settings {
 	const OPT_SYNC_STATE       = 'feedivo_sync_state';
 	const OPT_LAST_SYNC        = 'feedivo_last_sync';
 	const OPT_ARCHIVE_DISABLED = 'feedivo_archive_disabled';
+	const OPT_NOINDEX          = 'feedivo_noindex';
 
 	/**
 	 * @return array<string, array{token:string, name:string, status:string, connected_at:int, last_error:string}>
@@ -117,6 +118,14 @@ final class Feedivo_Settings {
 
 	public static function set_archive_disabled( bool $disabled ) {
 		update_option( self::OPT_ARCHIVE_DISABLED, $disabled ? '1' : '0', true );
+	}
+
+	public static function noindex() {
+		return '1' === (string) get_option( self::OPT_NOINDEX, '' );
+	}
+
+	public static function set_noindex( bool $noindex ) {
+		update_option( self::OPT_NOINDEX, $noindex ? '1' : '0', true );
 	}
 
 	public static function sync_state() {

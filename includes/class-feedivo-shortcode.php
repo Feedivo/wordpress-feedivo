@@ -1,7 +1,6 @@
 <?php
 /**
- * `[feedivo feed="<uuid>"]` — optional local overrides style|columns|limit;
- * everything else comes from the feed's display settings in Feedivo.
+ * `[feedivo feed="<uuid>"]`; the look comes from the feed's settings in Feedivo.
  *
  * @package Feedivo
  */
@@ -19,10 +18,7 @@ final class Feedivo_Shortcode {
 	public static function render( $atts ) {
 		$atts = shortcode_atts(
 			array(
-				'feed'    => '',
-				'style'   => '',
-				'columns' => '',
-				'limit'   => '',
+				'feed' => '',
 			),
 			$atts,
 			'feedivo'
@@ -43,13 +39,6 @@ final class Feedivo_Shortcode {
 
 		Feedivo_Frontend::enqueue_assets();
 
-		return $renderer->render(
-			array(
-				'feed'    => $term,
-				'style'   => sanitize_key( $atts['style'] ),
-				'columns' => (int) $atts['columns'],
-				'limit'   => (int) $atts['limit'],
-			)
-		);
+		return $renderer->render( array( 'feed' => $term ) );
 	}
 }

@@ -16,6 +16,11 @@ final class Feedivo_Frontend {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'maybe_enqueue' ), 20 );
 		add_filter( 'the_content', array( __CLASS__, 'singular_content' ) );
+		add_filter( 'wp_robots', array( __CLASS__, 'robots' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'robots_header' ) );
+		add_filter( 'wp_sitemaps_post_types', array( __CLASS__, 'core_sitemap_types' ) );
+		add_filter( 'wpseo_sitemap_exclude_post_type', array( __CLASS__, 'exclude_from_sitemap' ), 10, 2 );
+		add_filter( 'rank_math/sitemap/exclude_post_type', array( __CLASS__, 'exclude_from_sitemap' ), 10, 2 );
 
 		add_filter( 'style_loader_tag', array( __CLASS__, 'guard_style_tag' ), 10, 2 );
 
@@ -57,6 +62,38 @@ final class Feedivo_Frontend {
 				),
 			)
 		);
+	}
+
+	private static function hide_post_pages() {
+		return Feedivo_Post_Type::hidden_from_search() && is_singular( Feedivo_Post_Type::POST_TYPE );
+	}
+
+	public static function robots( $robots ) {
+		if ( self::hide_post_pages() ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
+	}
+
+	/**
+	 * The header also holds when an SEO plugin replaces the robots meta tag.
+	 */
+	public static function robots_header() {
+		if ( self::hide_post_pages() && ! headers_sent() ) {
+			header( 'X-Robots-Tag: noindex, follow', false );
+		}
+	}
+
+	public static function core_sitemap_types( $post_types ) {
+		if ( Feedivo_Post_Type::hidden_from_search() ) {
+			unset( $post_types[ Feedivo_Post_Type::POST_TYPE ] );
+		}
+		return $post_types;
+	}
+
+	public static function exclude_from_sitemap( $excluded, $post_type ) {
+		return ( Feedivo_Post_Type::POST_TYPE === $post_type && Feedivo_Post_Type::hidden_from_search() ) ? true : $excluded;
 	}
 
 	public static function guard_style_tag( $tag, $handle ) {
@@ -139,6 +176,13 @@ final class Feedivo_Frontend {
 				get_the_post_thumbnail( $post_id, 'large', array( 'loading' => 'lazy' ) ),
 				esc_html__( 'Play video', 'feedivo' )
 			);
+		} elseif ( 'video' === $type && ! empty( $data['video'] ) && wp_get_attachment_url( (int) $data['video'] ) ) {
+			$poster = (string) get_the_post_thumbnail_url( $post_id, 'large' );
+			$media .= sprintf(
+				'<video class="feedivo-single-video" src="%s"%s controls playsinline preload="none"></video>',
+				esc_url( (string) wp_get_attachment_url( (int) $data['video'] ) ),
+				'' !== $poster ? ' poster="' . esc_url( $poster ) . '"' : ''
+			);
 		} elseif ( 'video' === $type && '' !== $permalink ) {
 			$media .= sprintf(
 				'<p><a class="feedivo-single-video-link" href="%s" target="_blank" rel="noopener noreferrer">&#9658; %s</a></p>',
@@ -153,7 +197,7 @@ final class Feedivo_Frontend {
 		}
 		if ( '' !== $permalink && '' !== $platform ) {
 
-			$platform_label = 'youtube' === $platform ? 'YouTube' : ucfirst( $platform );
+			$platform_label = Feedivo_Post_Type::platform_label( $platform );
 			$footer .= sprintf(
 				'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
 				esc_url( $permalink ),

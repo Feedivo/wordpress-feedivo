@@ -21,8 +21,7 @@ final class Feedivo_Renderer {
 			return '';
 		}
 
-		$overrides = $this->clean_overrides( $args );
-		$settings  = $this->settings_for_term( $term, $overrides );
+		$settings  = $this->settings_for_term( $term );
 		$query     = $this->query( $term, $settings['limit'], 1 );
 
 		$items    = $this->render_items( $query, $settings );
@@ -40,9 +39,8 @@ final class Feedivo_Renderer {
 		$variant = $this->variant_of( $settings['style'] );
 
 		$html  = sprintf(
-			'<div class="feedivo-feed" data-feedivo-term="%1$d" data-feedivo-page="1" data-feedivo-overrides="%2$s">',
-			(int) $term->term_id,
-			esc_attr( (string) wp_json_encode( $overrides ) )
+			'<div class="feedivo-feed" data-feedivo-term="%d" data-feedivo-page="1">',
+			(int) $term->term_id
 		);
 		$html .= $paused_notice;
 
@@ -157,13 +155,12 @@ final class Feedivo_Renderer {
 	}
 
 	/**
-	 * Effective settings for a term: Feedivo display config + overrides.
+	 * Effective settings for a term, as configured in Feedivo.
 	 *
-	 * @param WP_Term $term      Feed term.
-	 * @param array   $overrides Validated overrides.
+	 * @param WP_Term $term Feed term.
 	 * @return array{style:string, columns:int, aspect:string, gap:string, limit:int, load_more:bool, autoplay:bool, peek:bool, corners:string, hover:bool, accent:string, components:array}
 	 */
-	public function settings_for_term( WP_Term $term, array $overrides = array() ) {
+	public function settings_for_term( WP_Term $term ) {
 		$display = get_term_meta( $term->term_id, 'feedivo_display', true );
 		$display = is_array( $display ) ? $display : array();
 
@@ -203,7 +200,7 @@ final class Feedivo_Renderer {
 			),
 		);
 
-		return array_merge( $settings, $overrides );
+		return $settings;
 	}
 
 	/**
@@ -252,19 +249,6 @@ final class Feedivo_Renderer {
 		return $query;
 	}
 
-	public function clean_overrides( array $args ) {
-		$overrides = array();
-		if ( isset( $args['style'] ) && '' !== $args['style'] ) {
-			$overrides['style'] = sanitize_key( $args['style'] );
-		}
-		if ( isset( $args['columns'] ) && (int) $args['columns'] > 0 ) {
-			$overrides['columns'] = min( 6, max( 1, (int) $args['columns'] ) );
-		}
-		if ( isset( $args['limit'] ) && (int) $args['limit'] > 0 ) {
-			$overrides['limit'] = min( 50, max( 1, (int) $args['limit'] ) );
-		}
-		return $overrides;
-	}
 
 	/**
 	 * @param mixed $feed UUID string, term_id or WP_Term.
@@ -306,7 +290,8 @@ final class Feedivo_Renderer {
 		$type      = (string) ( $data['type'] ?? '' );
 		$author    = (string) ( $data['author'] ?? '' );
 		$caption   = $this->caption_text( $post );
-		$date      = get_the_date( 'd.m.Y', $post );
+		/* translators: date format (PHP date) on cards and in image alt text */
+		$date      = get_the_date( __( 'j M Y', 'feedivo' ), $post );
 		$thumb     = get_the_post_thumbnail_url( $post, 'medium_large' );
 
 		if ( $lightbox ) {
@@ -318,7 +303,7 @@ final class Feedivo_Renderer {
 		$html .= $this->payload_json( $post, $data, $caption );
 
 		$html .= $thumb
-			? sprintf( '<img src="%s" alt="%s"%s loading="lazy">', esc_url( $thumb ), esc_attr( $this->card_alt( $post, $data ) ), $this->image_size( $post ) )
+			? sprintf( '<img src="%s" alt="%s"%s loading="lazy">', esc_url( $thumb ), esc_attr( Feedivo_Post_Type::image_alt( $post ) ), $this->image_size( $post ) )
 			: '<span class="post-card__placeholder" aria-hidden="true">&#9633;</span>';
 
 		if ( $c['platform'] ) {
@@ -364,7 +349,8 @@ final class Feedivo_Renderer {
 		$type      = (string) ( $data['type'] ?? '' );
 		$author    = (string) ( $data['author'] ?? '' );
 		$caption   = $this->caption_text( $post );
-		$date      = get_the_date( 'd.m.Y', $post );
+		/* translators: date format (PHP date) on cards and in image alt text */
+		$date      = get_the_date( __( 'j M Y', 'feedivo' ), $post );
 		$thumb     = get_the_post_thumbnail_url( $post, 'medium_large' );
 
 		$html = '<article class="post-row">';
@@ -376,7 +362,7 @@ final class Feedivo_Renderer {
 		}
 		$html .= $this->payload_json( $post, $data, $caption );
 		$html .= $thumb
-			? sprintf( '<img src="%s" alt="%s"%s loading="lazy">', esc_url( $thumb ), esc_attr( $this->card_alt( $post, $data ) ), $this->image_size( $post ) )
+			? sprintf( '<img src="%s" alt="%s"%s loading="lazy">', esc_url( $thumb ), esc_attr( Feedivo_Post_Type::image_alt( $post ) ), $this->image_size( $post ) )
 			: '<span class="post-card__placeholder" aria-hidden="true">&#9633;</span>';
 		if ( $c['type_icon'] ) {
 			$html .= $this->type_icon( $type );
@@ -438,11 +424,11 @@ final class Feedivo_Renderer {
 			'author'    => (string) ( $data['author'] ?? '' ),
 			'caption'   => $caption,
 			/* translators: lightbox timestamp format (PHP date), e.g. "d.m.Y, H:i \U\h\r" in German */
-			'date'      => get_the_date( __( 'd.m.Y, H:i', 'feedivo' ), $post ),
+			'date'      => get_the_date( __( 'j M Y, H:i', 'feedivo' ), $post ),
 			'permalink' => (string) ( $data['permalink'] ?? '' ),
 			'gallery'   => $this->gallery_urls( $data ),
 
-			'alt'       => $this->card_alt( $post, $data ),
+			'alt'       => Feedivo_Post_Type::image_alt( $post ),
 		);
 
 		return '<script type="application/json" class="feedivo-post">'
@@ -531,29 +517,11 @@ final class Feedivo_Renderer {
 			'<span class="post-card__chip badge-platform-%s">%s %s</span>',
 			esc_attr( $platform ),
 			$icons[ $platform ],
-			esc_html( $this->platform_label( $platform ) )
+			esc_html( Feedivo_Post_Type::platform_label( $platform ) )
 		);
 	}
 
-	private function platform_label( string $platform ) {
-		$labels = array(
-			'instagram' => 'Instagram',
-			'facebook'  => 'Facebook',
-			'threads'   => 'Threads',
-			'pinterest' => 'Pinterest',
-			'youtube'   => 'YouTube',
-		);
 
-		return $labels[ $platform ] ?? '';
-	}
-
-	/**
-	 * Alt text for a post image.
-	 *
-	 * @param WP_Post              $post Synced post.
-	 * @param array<string, mixed> $data Payload meta.
-	 * @return string
-	 */
 	/**
 	 * Width and height of the card image, so the browser reserves its space before
 	 * it loads.
@@ -569,21 +537,4 @@ final class Feedivo_Renderer {
 		return sprintf( ' width="%d" height="%d"', (int) $src[1], (int) $src[2] );
 	}
 
-	private function card_alt( WP_Post $post, array $data ) {
-		$label = $this->platform_label( (string) ( $data['platform'] ?? '' ) );
-		/* translators: date format (PHP date) used in image alt text */
-		$date = get_the_date( __( 'd.m.Y', 'feedivo' ), $post );
-
-		if ( '' !== $label ) {
-			return sprintf(
-				/* translators: 1: platform name (e.g. Instagram), 2: date */
-				__( '%1$s post from %2$s', 'feedivo' ),
-				$label,
-				$date
-			);
-		}
-
-		/* translators: %s: date */
-		return sprintf( __( 'Post from %s', 'feedivo' ), $date );
-	}
 }
