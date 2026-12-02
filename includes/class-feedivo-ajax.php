@@ -25,7 +25,6 @@ final class Feedivo_Ajax {
 		$term_id = isset( $_POST['term'] ) ? (int) $_POST['term'] : 0;
 		$page    = isset( $_POST['page'] ) ? max( 1, (int) $_POST['page'] ) : 1;
 
-		// JSON, so sanitize_text_field() would mangle it; clean_overrides() validates each value.
 		$raw       = isset( $_POST['overrides'] ) ? sanitize_textarea_field( wp_unslash( $_POST['overrides'] ) ) : '';
 		$overrides = json_decode( $raw, true );
 		$overrides = is_array( $overrides ) ? $overrides : array();

@@ -1,8 +1,7 @@
 <?php
 /**
- * Sideloads post media into the media library: images, video posters and
- * video files; embed-only videos keep just the poster. Deduplicated on media
- * identity (post + position + variant), so re-syncs never re-download.
+ * Sideloads post media into the media library: images, video posters and video
+ * files; embed-only videos keep just the poster.
  *
  * @package Feedivo
  */

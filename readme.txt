@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.18.2
+Stable tag: 1.18.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,12 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.18.3 =
+* The lightbox opens above the whole page, also inside animated or moved page sections.
+* Fixed the lightbox not appearing when the first feed on a page sits in a hidden section, for example a mobile-only block.
+* Fixed page scrolling that could stay locked after closing the lightbox.
+* Feed images reserve their space while loading, so the page no longer jumps.
 
 = 1.18.2 =
 * Masonry card layouts show each image at its original height again instead of cropping it to a square.
@@ -211,6 +217,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.18.3 =
+Lightbox fixes for animated and hidden page sections; steadier layout while images load.
 
 = 1.18.2 =
 Masonry cards keep their original image height; Website posts show their badge.

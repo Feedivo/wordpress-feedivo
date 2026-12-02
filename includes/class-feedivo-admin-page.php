@@ -1,8 +1,7 @@
 <?php
 /**
  * Settings screen: connect via connection ID, see connection status, sync,
- * disconnect and purge. Every state-changing action goes through
- * admin-post.php and authorize() — nonce first, then manage_options.
+ * disconnect and purge.
  *
  * @package Feedivo
  */
@@ -15,7 +14,9 @@ final class Feedivo_Admin_Page {
 
 	const PAGE_SLUG = 'feedivo-settings';
 
-	/** @var string Hook suffix of the settings page, for the asset enqueue. */
+	/**
+ * @var string Hook suffix of the settings page, for the asset enqueue.
+ */
 	private static $hook = '';
 
 	public static function init() {
@@ -59,8 +60,7 @@ final class Feedivo_Admin_Page {
 	}
 
 	/**
-	 * Extra links in the plugin's description cell. The filter fires for every
-	 * installed plugin, so this only acts on its own row.
+	 * Extra links in the plugin's description cell.
 	 *
 	 * @param string[] $links       Existing row meta.
 	 * @param string   $plugin_file Plugin file the row belongs to.
@@ -178,7 +178,6 @@ final class Feedivo_Admin_Page {
 		$disabled = ! empty( $_POST['feedivo_archive_disabled'] );
 		Feedivo_Settings::set_archive_disabled( $disabled );
 
-		// Flush after registration uses the new value on the next request.
 		self::back( $disabled ? 'archive_disabled' : 'archive_enabled' );
 	}
 

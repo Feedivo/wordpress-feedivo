@@ -1,8 +1,6 @@
 <?php
 /**
- * Sync engine. Runs in short, resumable slices through the phases
- * feeds → posts → cleanup, plus purge. Coverage is only mutated for
- * connections whose feed list was fetched successfully.
+ * Sync engine.
  *
  * @package Feedivo
  */
@@ -186,7 +184,6 @@ final class Feedivo_Sync {
 				continue;
 			}
 
-			// A malformed response is not an empty feed list.
 			$feeds = self::valid_feed_list( $envelope );
 			if ( null === $feeds ) {
 				$message = __( 'Unexpected response from the Feedivo API.', 'feedivo' );
@@ -243,7 +240,6 @@ final class Feedivo_Sync {
 				$term_id  = (int) $term_id;
 				$covering = self::covering( $term_id );
 
-				// Never remove coverage when every request failed.
 				if ( array() !== $succeeded ) {
 					$covering = array_values( array_intersect( $covering, $configured ) );
 				}
@@ -553,7 +549,6 @@ final class Feedivo_Sync {
 
 		$media_ok = Feedivo_Media::sync_post_media( $post_id, $api_post, $source_key );
 		if ( true === $media_ok ) {
-			// Only a fully-synced post keeps a hash — one without is retried.
 			Feedivo_Post_Type::merge_data( $post_id, array( 'hash' => $hash ) );
 		} else {
 			$state['media_failed'][ $term_id ] = true;
@@ -670,8 +665,7 @@ final class Feedivo_Sync {
 	}
 
 	/**
-	 * Validate a /posts page. The next_cursor key must be present; a missing
-	 * key never counts as "last page".
+	 * Validate a /posts page.
 	 *
 	 * @param mixed $envelope Decoded API envelope.
 	 * @return bool

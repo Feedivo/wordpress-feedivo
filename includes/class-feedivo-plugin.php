@@ -1,6 +1,7 @@
 <?php
 /**
- * Wires all components and registers the Elementor widget when Elementor is active.
+ * Wires all components and registers the Elementor widget when Elementor is
+ * active.
  *
  * @package Feedivo
  */
@@ -11,7 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Feedivo_Plugin {
 
-	/** @var Feedivo_Plugin|null */
+	/**
+ * @var Feedivo_Plugin|null
+ */
 	private static $instance = null;
 
 	public static function instance() {

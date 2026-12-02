@@ -1,37 +1,8 @@
-/**
- * Feedivo — Darstellung eines Feeds und seiner Beitragskarten. Das EINE
- * Feed-Stylesheet, geteilt von App, Widget und WordPress-Plugin.
- *
- * In sich geschlossen: nur --feed-*-Eigenschaften, keine externen Variablen.
- * Jede Deklaration trägt !important gegen Theme-CSS der Host-Seite; die
- * --feed-*-Eigenschaften bleiben ungeflaggt, damit spätere Regeln sie setzen.
- * Farbwerte stehen als Hex (#rrggbbaa), nie als rgba(): manche Optimierer
- * verwerfen eine Deklaration, die eine Farbfunktion mit !important kombiniert.
- *
- * Container:
- *   <div class="feed-layout feed-layout--<family> feed-variant--<variant>
- *               feed-aspect--<square|portrait|tall|landscape|original>
- *               feed-gap--<tight|normal|wide> feed-cols--<1..6>"> … </div>
- * Optional: .feed-corners--square, .feed-hover--off, .feed-peek--on,
- * data-feed-autoplay="off" und --feed-accent als Inline-Token.
- * Familien: grid · masonry · list · carousel.
- *
- * Jeder gestaltende Selektor kommt im ausgelieferten HTML vor; Zustandsklassen
- * tragen keine Gestaltung. Sonst verwirft ein „nicht benutztes CSS"-Durchlauf
- * die Regel, weil er am gerenderten HTML entscheidet.
- */
-
-/* Gemeinsamer Rahmen aller Feed-Ausgaben, zugleich Query-Container: das Layout
-   richtet sich nach seiner Breite, nicht nach dem Viewport. */
 .feed-embed {
     container-type: inline-size !important;
     container-name: feedivo !important;
 }
 
-/* Jede Feed-Hülle braucht eine ausdrückliche Breite: als Flex-Item einer
-   umbrechenden Spalten-Anordnung kollabiert width:auto auf nahezu null. Ohne
-   !important, damit eine von der Host-Seite gesetzte Breite gewinnt; die
-   gedoppelte Elementor-Klasse hält gegen dessen Basis-CSS. */
 .feedivo-widget,
 .feedivo-feed,
 .wp-block-feedivo-feed,
@@ -40,9 +11,6 @@
     box-sizing: border-box;
 }
 
-/* Reset gegen Theme-Stile für Eigenschaften, die die Regeln unten nicht selbst
-   setzen (Bildrahmen, -radien, -schatten, box-sizing). Die Lightbox hängt an
-   <body> und braucht deshalb einen eigenen Geltungsbereich. */
 .feed-embed,
 .feed-embed *,
 .feed-embed *::before,
@@ -65,14 +33,11 @@
     box-shadow: none !important;
 }
 
-/* Design-Token, auch auf .feed-embed: der „Mehr laden"-Button hängt dort und
-   damit außerhalb von .feed-layout. */
 .feed-embed,
 .feed-layout {
     --feed-cols: 4;
     --feed-gap: 10px;
-    /* Breite des angeschnittenen Streifens der nächsten Karussell-Kachel;
-       0 heißt, es passen genau --feed-cols Kacheln. Gesetzt von .feed-peek--on. */
+
     --feed-peek: 0px;
     --feed-radius: 12px;
     --feed-bg: #e9eef0;
@@ -89,17 +54,12 @@
     margin: 0 !important;
 }
 
-/* Abstandsstufen (Grid, Masonry, Karussell) */
 .feed-gap--tight  { --feed-gap: 3px; }
 .feed-gap--normal { --feed-gap: 10px; }
 .feed-gap--wide   { --feed-gap: 22px; }
 
 .feed-corners--square { --feed-radius: 0px; }
 
-/* Spaltenzahl als Klasse statt als Inline-Token. Damit setzen die
-   Breakpoint-Regeln literale Werte, und weder in repeat() noch im Divisor der
-   Karussell-Formel steht je eine Rechnung: bei einer Spalte ergäbe „eine
-   weniger" repeat(0) und eine Division durch null. */
 .feed-cols--1 { --feed-cols: 1; }
 .feed-cols--2 { --feed-cols: 2; }
 .feed-cols--3 { --feed-cols: 3; }
@@ -107,10 +67,6 @@
 .feed-cols--5 { --feed-cols: 5; }
 .feed-cols--6 { --feed-cols: 6; }
 
-/* Schmaler Container: höchstens zwei Spalten, ein Karussell zeigt genau eine
-   Kachel. Tablet-breit: eine Spalte weniger, nie unter zwei. Ein einspaltiger
-   Feed bleibt auf jeder Breite einspaltig. Die Karussell-Regel steht zuletzt,
-   sie hat dieselbe Spezifität wie die Spaltenklassen. */
 @container feedivo (max-width: 540px) {
     .feed-cols--3,
     .feed-cols--4,
@@ -125,7 +81,13 @@
     .feed-cols--6 { --feed-cols: 5; }
 }
 
-/* Grid */
+.feed-fit.feed-cols--1 { --feed-cols: 1; }
+.feed-fit.feed-cols--2 { --feed-cols: 2; }
+.feed-fit.feed-cols--3 { --feed-cols: 3; }
+.feed-fit.feed-cols--4 { --feed-cols: 4; }
+.feed-fit.feed-cols--5 { --feed-cols: 5; }
+.feed-fit.feed-cols--6 { --feed-cols: 6; }
+
 .feed-layout--grid {
     display: grid !important;
     grid-template-columns: repeat(var(--feed-cols), minmax(0, 1fr)) !important;
@@ -134,33 +96,25 @@
 .feed-layout--grid.feed-variant--seamless { gap: 0 !important; }
 .feed-layout--grid.feed-variant--seamless .post-card { border-radius: 0 !important; }
 
-/* Mosaik: quadratische Kacheln, jede siebte spannt 2×2. Das Verhältnis ist
-   fest 1:1, damit die Spans aufgehen. */
 .feed-layout--grid.feed-variant--mosaic { grid-auto-flow: dense !important; }
 .feed-layout--grid.feed-variant--mosaic .post-card { aspect-ratio: 1 / 1 !important; }
 .feed-layout--grid.feed-variant--mosaic .post-card:nth-child(7n + 1) {
     grid-column: span 2 !important;
     grid-row: span 2 !important;
 }
-/* Bei einer Spalte gibt es nichts zu verdoppeln — der Span erzwänge sonst eine
-   zweite Spalte. Steht nach der Regel darüber, gleiche Spezifität. */
+
 .feed-cols--1.feed-variant--mosaic .post-card:nth-child(7n + 1) {
     grid-column: span 1 !important;
     grid-row: span 1 !important;
 }
 
-/* Masonry über CSS-Grid; Kacheln behalten ihr natürliches Verhältnis. Ohne JS
-   bleibt es ein gewöhnliches Raster, erst `is-masonry` versetzt die Kacheln
-   über berechnete Zeilen-Spans. */
 .feed-layout--masonry {
     display: grid !important;
     grid-template-columns: repeat(var(--feed-cols), minmax(0, 1fr)) !important;
     gap: var(--feed-gap) !important;
     align-items: start !important;
 }
-/* Den Versatz schaltet JS ein, indem es grid-auto-rows und row-gap inline
-   setzt — nicht über eine Klasse: die stünde beim Zuschnitt durch einen
-   CSS-Optimierer nicht im HTML und die Regel wäre weg. */
+
 .feed-layout--masonry .post-card {
     display: block !important;
     width: 100% !important;
@@ -169,12 +123,9 @@
 }
 .feed-layout--masonry .post-card > img { height: auto !important; }
 
-/* Nahtloses Masonry: Abstand über den Token nullen, nicht über gap. */
 .feed-layout--masonry.feed-variant--seamless { --feed-gap: 0px; }
 .feed-layout--masonry.feed-variant--seamless .post-card { border-radius: 0 !important; }
 
-/* Karussell: Snap-Scroller ohne sichtbare Bildlaufleiste; Pfeile und Automatik
-   setzt JS. */
 .feed-carousel { position: relative !important; }
 .feed-layout--carousel {
     display: flex !important;
@@ -182,7 +133,7 @@
     overflow-x: auto !important;
     scroll-snap-type: x mandatory !important;
     -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;          /* Slider, kein Scrollbereich */
+    scrollbar-width: none !important;
 }
 .feed-layout--carousel::-webkit-scrollbar { display: none !important; }
 .feed-layout--carousel .post-card {
@@ -190,9 +141,6 @@
     scroll-snap-align: start !important;
 }
 
-/* Anschnitt: die Kacheln werden um einen festen Betrag schmaler, sodass am
-   rechten Rand ein Streifen der nächsten sichtbar bleibt. Der Betrag steckt im
-   Token, nicht in einer eigenen flex-basis-Regel. */
 .feed-layout.feed-peek--on { --feed-peek: 3.25rem; }
 
 .feed-carousel-arrow {
@@ -217,31 +165,24 @@
 }
 .feed-carousel-arrow:hover:not(:disabled) { background: #1f2933cc !important; }
 .feed-carousel-arrow[hidden] { display: none !important; }
-/* Am Anfang und Ende des Streifens: sichtbar, aber wirkungslos. */
+
 .feed-carousel-arrow:disabled { opacity: .35 !important; cursor: default !important; }
 .feed-carousel-prev { left: .4rem !important; }
 .feed-carousel-next { right: .4rem !important; }
-/* Bühne: eine große Slide, gedeckelt auf 520px. Der Anschnitt wird von der
-   gedeckelten Breite abgezogen, nicht mit ihr verglichen. */
+
 .feed-layout--carousel.feed-variant--hero .post-card {
     flex-basis: calc(min(100%, 520px) - var(--feed-peek)) !important;
 }
 
-/* Karten-Variante im Karussell: kein Anheben beim Überfahren, der Zoom bleibt;
-   Polsterung am Track für Haarlinien und Ruheschatten. */
 .feed-layout--carousel .post-card:hover { transform: none !important; box-shadow: none !important; }
 .feed-layout--carousel.feed-variant--cards { padding: 2px 2px 22px !important; }
 .feed-layout--carousel.feed-variant--cards .post-card:hover {
     box-shadow: 0 1px 2px #1f29330d, 0 6px 18px #1f29330f !important;
 }
 
-/* Nahtloses Karussell: Abstand über den Token nullen, die Kachelbreite rechnet
-   mit var(--feed-gap). */
 .feed-layout--carousel.feed-variant--seamless { --feed-gap: 0px; }
 .feed-layout--carousel.feed-variant--seamless .post-card { border-radius: 0 !important; }
 
-/* Filmstreifen: feste Zeilenhöhe, die Breite folgt dem Medium. max-width: none
-   am Bild, sonst verzerrt der 100-%-Reset die erzwungene Höhe. */
 .feed-layout--carousel.feed-variant--strip { align-items: stretch !important; }
 .feed-layout--carousel.feed-variant--strip .post-card {
     flex: 0 0 auto !important;
@@ -262,19 +203,16 @@
     .feed-layout--carousel.feed-variant--strip .post-card { height: 240px !important; }
 }
 
-/* Seitenverhältnis (Grid und Karussell; Masonry bleibt immer im Original) */
 .feed-aspect--square    .post-card { aspect-ratio: 1 / 1 !important; }
 .feed-aspect--portrait  .post-card { aspect-ratio: 4 / 5 !important; }
 .feed-aspect--tall      .post-card { aspect-ratio: 9 / 16 !important; }
 .feed-aspect--landscape .post-card { aspect-ratio: 16 / 9 !important; }
 .feed-aspect--original  .post-card { aspect-ratio: auto !important; }
 .feed-aspect--original  .post-card > img { height: auto !important; }
-/* Masonry ignoriert das Seitenverhältnis. Diese Wiederholung steht nach den
-   .feed-aspect--*-Regeln, damit sie bei gleicher Spezifität gewinnt. */
+
 .feed-layout--masonry .post-card { aspect-ratio: auto !important; }
 .feed-layout--masonry .post-card > img { height: auto !important; }
 
-/* Karten-Variante: Bild oben, Text als geschlossene Karte darunter. */
 .feed-variant--cards .post-card {
     aspect-ratio: auto !important;
     background: var(--feed-card-bg) !important;
@@ -291,8 +229,7 @@
 .feed-aspect--landscape.feed-variant--cards .post-card__placeholder { aspect-ratio: 16 / 9 !important; }
 .feed-aspect--original.feed-variant--cards .post-card > img,
 .feed-aspect--original.feed-variant--cards .post-card__placeholder { aspect-ratio: auto !important; }
-/* Textblock unter dem Bild: Datum als Vorzeile, danach Autor und Text.
-   Umsortiert per Flex, die DOM-Reihenfolge bleibt Autor/Text/Datum. */
+
 .feed-variant--cards .post-card__scrim {
     position: static !important;
     display: flex !important;
@@ -318,9 +255,7 @@
     text-transform: uppercase !important;
     letter-spacing: .08em !important;
 }
-/* In der Karten-Variante bleibt die Rückmeldung auf dem Bild: die Karte behält
-   ihren Ruheschatten, die Überlagerung bildet das aspect-ratio des Bildes nach
-   und bleibt damit auf den Medienbereich begrenzt. */
+
 .feed-variant--cards .post-card:hover {
     transform: none !important;
     box-shadow: 0 1px 2px #1f29330d, 0 6px 18px #1f29330f !important;
@@ -333,15 +268,12 @@
 .feed-aspect--portrait.feed-variant--cards .post-card__hover { aspect-ratio: 4 / 5 !important; }
 .feed-aspect--tall.feed-variant--cards .post-card__hover { aspect-ratio: 9 / 16 !important; }
 .feed-aspect--landscape.feed-variant--cards .post-card__hover { aspect-ratio: 16 / 9 !important; }
-/* Im Originalverhältnis gibt es keine Überlagerung, der Zoom bleibt. */
+
 .feed-aspect--original.feed-variant--cards .post-card__hover { display: none !important; }
 
-/* Masonry-Karten folgen dem natürlichen Bildverhältnis. Ohne feste Bildhöhe
-   lässt sich die Überlagerung nicht auf das Bild begrenzen, sie entfällt. */
 .feed-layout--masonry.feed-variant--cards .post-card > img { aspect-ratio: auto !important; }
 .feed-layout--masonry.feed-variant--cards .post-card__hover { display: none !important; }
 
-/* Beitragskarte */
 .post-card {
     position: relative !important;
     display: block !important;
@@ -355,8 +287,7 @@
     aspect-ratio: 1 / 1 !important;
     cursor: pointer !important;
     transition: box-shadow .18s ease, transform .18s ease !important;
-    /* Karten sind <button> bzw. <a>; Button-Vorgaben fremder Themes werden
-       neutralisiert, damit Texte normal umbrechen. */
+
     white-space: normal !important;
     font-family: inherit !important;
     text-transform: none !important;
@@ -366,13 +297,12 @@
     transform: translateY(-3px) !important;
     box-shadow: 0 .75rem 1.5rem #1f293329 !important;
 }
-/* Nahtlose Mosaike bleiben bündig: kein Anheben, nur Zoom und Pille. */
+
 .feed-variant--seamless .post-card:hover { transform: none !important; box-shadow: none !important; }
 .post-card:focus-visible { outline: 3px solid var(--feed-accent) !important; outline-offset: 2px !important; }
-/* Anker-Vorgaben neutralisieren, wenn die Karte ein <a> ist. */
+
 a.post-card, a.post-row__media { text-decoration: none !important; color: inherit !important; }
 
-/* Inline-Glyphen, wie eine Icon-Schrift dimensioniert. */
 svg.bi {
     width: 1em !important;
     height: 1em !important;
@@ -381,8 +311,6 @@ svg.bi {
     flex-shrink: 0 !important;
 }
 
-/* Die Medien-Regeln nutzen den Kind-Kombinator, damit sie eingebettete Bilder
-   in der Bildunterschrift (etwa Emoji-Grafiken) nicht mit erfassen. */
 .post-card > img {
     width: 100% !important;
     height: 100% !important;
@@ -392,8 +320,6 @@ svg.bi {
 }
 .post-card:hover > img { transform: scale(1.06) !important; }
 
-/* Platzhalter für den Medienbereich, wenn ein Beitrag kein Bild hat; bringt
-   sein eigenes quadratisches Verhältnis mit. */
 .post-card__placeholder {
     display: flex !important;
     align-items: center !important;
@@ -419,7 +345,7 @@ svg.bi {
     border-radius: 999px !important;
     box-shadow: 0 1px 4px #1f293347 !important;
 }
-/* Ersatzfüllung mit Spezifität 0, damit .badge-platform-* gewinnt. */
+
 :where(.post-card__chip) { background: var(--feed-chip-bg) !important; }
 .post-card__chip i,
 .post-card__chip .bi { font-size: 1em !important; }
@@ -473,12 +399,11 @@ svg.bi {
     letter-spacing: .02em !important;
 }
 
-/* Zeile oben links: Plattform-Chip und Duplikat-Hinweis. */
 .post-card__tags {
     position: absolute !important;
     top: .5rem !important;
     left: .5rem !important;
-    right: 2.5rem !important; /* Abstand zum Typ-Icon oben rechts */
+    right: 2.5rem !important;
     display: flex !important;
     align-items: center !important;
     gap: .3rem !important;
@@ -486,7 +411,6 @@ svg.bi {
 }
 .post-card__tags .post-card__chip { position: static !important; }
 
-/* Duplikat-Hinweis: Pille über dem Bild, in der Listenzeile im Fließtext. */
 .post-card__also {
     display: inline-flex !important;
     align-items: center !important;
@@ -520,7 +444,7 @@ svg.bi {
     background: #1f293361 !important;
     opacity: 0 !important;
     transition: opacity .18s ease !important;
-    /* Rein optisch: darf keine Klicks schlucken. */
+
     pointer-events: none !important;
 }
 .post-card__hover-pill {
@@ -547,7 +471,6 @@ svg.bi {
 .post-card:hover .post-card__hover-pill,
 .post-card:focus-visible .post-card__hover-pill { transform: translateY(0) scale(1) !important; }
 
-/* Bei reduzierter Bewegung bleiben die Hover-Zustände, die Bewegung entfällt. */
 @media (prefers-reduced-motion: reduce) {
     .post-card,
     .post-card > img,
@@ -558,7 +481,6 @@ svg.bi {
     .post-card__hover-pill { transform: none !important; }
 }
 
-/* Hover-Effekt je Feed abschaltbar; die Info-Überlagerung bleibt. */
 .feed-hover--off .post-card,
 .feed-hover--off .post-card > img,
 .feed-hover--off .post-card__hover,
@@ -567,12 +489,11 @@ svg.bi {
 .feed-hover--off .post-card:hover > img { transform: none !important; }
 .feed-hover--off .post-card__hover-pill { transform: none !important; }
 .feed-hover--off .post-row__media:hover { box-shadow: none !important; }
-/* Die Karten-Variante behält ihren Ruheschatten auch ohne Hover-Effekt. */
+
 .feed-hover--off.feed-variant--cards .post-card:hover {
     box-shadow: 0 1px 2px #1f29330d, 0 6px 18px #1f29330f !important;
 }
 
-/* Liste */
 .feed-layout--list {
     display: flex !important;
     flex-direction: column !important;
@@ -618,7 +539,7 @@ svg.bi {
     color: var(--feed-muted) !important;
 }
 .post-row__meta .post-card__chip { position: static !important; }
-/* Anker und <button> sehen gleich aus. */
+
 .post-row__source {
     margin-left: auto !important;
     display: inline-flex !important;
@@ -635,8 +556,7 @@ svg.bi {
     padding: 0 !important;
     cursor: pointer !important;
 }
-/* Ein langer Nutzername ohne Trennstelle liefe in schmalen Spalten über den
-   Rand — pre-line erhält Umbrüche, bricht aber keine Wörter. */
+
 .post-row__caption {
     color: var(--feed-text) !important;
     font-size: .95rem !important;
@@ -646,8 +566,6 @@ svg.bi {
 }
 .post-row__author { font-weight: 600 !important; color: var(--feed-text) !important; }
 
-/* Zeitstrahl-Variante: gestapelt, mit vollem Text; das Medium bekommt eine
-   Höchstbreite. */
 .feed-variant--timeline .post-row { flex-direction: column !important; gap: .75rem !important; }
 .feed-variant--timeline .post-row__media {
     flex-basis: auto !important;
@@ -656,10 +574,8 @@ svg.bi {
     aspect-ratio: 4 / 3 !important;
 }
 
-/* „Mehr laden" und Leerhinweis */
 .feed-loadmore-wrap { text-align: center !important; margin-top: 1.25rem !important; }
-/* Token mit Fallback-Werten: der Button hängt in .feed-embed, aber außerhalb
-   von .feed-layout. */
+
 .feed-loadmore {
     display: inline-block !important;
     padding: .55rem 1.4rem !important;
@@ -673,24 +589,20 @@ svg.bi {
 }
 .feed-loadmore:hover { background: var(--feed-accent, #40b8a9) !important; color: #fff !important; }
 .feed-loadmore[disabled] { opacity: .6 !important; cursor: wait !important; }
-/* Button-Resets fremder Themes neutralisieren, wie bei .post-card. */
+
 .feed-loadmore { text-transform: none !important; letter-spacing: normal !important; white-space: nowrap !important; }
 
-/* Lightbox (.feedivo-lightbox); Markup und Verhalten stehen in
-   feed-frontend.js. Ab Desktop zwei Spalten: Medien links (2/3), scrollbare
-   Details rechts (1/3), mobil gestapelt. */
 .feedivo-lightbox {
     position: fixed !important;
     inset: 0 !important;
-    /* dvh folgt der ein- und ausklappenden Browserleiste; ohne das ist die
-       Karte auf iOS oben und unten angeschnitten. vh bleibt als Vorstufe. */
+
     height: 100vh !important;
     height: 100dvh !important;
     z-index: 99999 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    /* Oben Platz für den Schließen-Knopf, der mobil über der Karte sitzt. */
+
     padding: 3.5rem .75rem .75rem !important;
     background: #0f1216e0 !important;
 }
@@ -701,17 +613,15 @@ svg.bi {
     display: flex !important;
     flex-direction: column !important;
     width: min(1140px, 94vw) !important;
-    /* Genau der Raum, den das Overlay abzüglich seiner Polsterung anbietet. */
+
     max-height: 100% !important;
     background: var(--feed-card-bg, #fff) !important;
-    /* Folgt dem Ecken-Schalter des Feeds; feed-frontend.js reicht das Token
-       beim Öffnen herein, weil die Lightbox außerhalb von .feed-embed steht. */
+
     border-radius: var(--feed-radius, 1rem) !important;
     overflow: hidden !important;
     box-shadow: 0 1.5rem 4rem #00000073 !important;
 }
 
-/* Medien-Spalte */
 .feedivo-lightbox-media {
     position: relative !important;
     flex: 0 0 auto !important;
@@ -732,7 +642,6 @@ svg.bi {
 .feedivo-lightbox-media > img[hidden],
 .feedivo-lightbox-media > video[hidden] { display: none !important; }
 
-/* Externer Player: 16:9-iframe statt <video>, per JS injiziert. */
 .feedivo-lightbox-embed {
     width: 100% !important;
     aspect-ratio: 16 / 9 !important;
@@ -747,7 +656,6 @@ svg.bi {
 }
 .feedivo-lightbox-embed[hidden] { display: none !important; }
 
-/* Blättern in der Galerie (Karussell-Beiträge) */
 .feedivo-lightbox-nav {
     position: absolute !important;
     top: 50% !important;
@@ -781,7 +689,6 @@ svg.bi {
 }
 .feedivo-lightbox-count[hidden] { display: none !important; }
 
-/* Video: Vorschaubild mit zentriertem Abspielknopf, der das Original öffnet. */
 .feedivo-lightbox-play {
     position: absolute !important;
     top: 50% !important;
@@ -807,7 +714,6 @@ svg.bi {
 }
 .feedivo-lightbox-play[hidden] { display: none !important; }
 
-/* Detail-Spalte */
 .feedivo-lightbox-details {
     flex: 1 1 auto !important;
     min-height: 0 !important;
@@ -838,7 +744,6 @@ svg.bi {
 .feedivo-lightbox-badge[hidden] { display: none !important; }
 .feedivo-lightbox-badge svg { width: 13px !important; height: 13px !important; }
 
-/* Benutzername, wie auf der Karte vor der Bildunterschrift. */
 .feedivo-lightbox-author {
     display: block !important;
     margin-bottom: .35rem !important;
@@ -878,10 +783,6 @@ svg.bi {
 .feedivo-lightbox-link:hover { background: var(--feed-accent, #40b8a9) !important; color: #fff !important; }
 .feedivo-lightbox-link[hidden] { display: none !important; }
 
-/* Mobil steht der Knopf ÜBER der Karte am Rand des Overlays, nicht auf dem
-   Medium: dort liegen die Bedienelemente des Videoplayers, und auf iOS sitzt
-   die Ton-Schaltfläche genau in dieser Ecke. Ab Tablet sitzt er wieder in der
-   Karte — dort ist die Ecke die Detail-Spalte, also kein Medium. */
 .feedivo-lightbox-close {
     position: fixed !important;
     top: max(.5rem, env(safe-area-inset-top)) !important;
@@ -902,8 +803,6 @@ svg.bi {
     box-shadow: 0 1px 4px #0000004d !important;
 }
 
-/* Desktop: zwei Spalten mit einer gemeinsamen festen Höhe, nur die Details
-   scrollen. */
 @media (min-width: 768px) {
     .feedivo-lightbox { padding: 24px !important; }
     .feedivo-lightbox-close {
@@ -926,9 +825,6 @@ svg.bi {
     .feedivo-lightbox-details { flex: 1 1 0 !important; min-width: 0 !important; height: 100% !important; }
 }
 
-/* Emoji-Schutz: WordPress ersetzt Emoji in Bildunterschriften durch
-   <img class="emoji">/<img class="wp-smiley">. Hier auf Textgröße festgelegt,
-   damit sie nicht wie Beitragsmedien aussehen. */
 .feed-embed img.emoji,
 .feed-embed img.wp-smiley,
 .feedivo-lightbox img.emoji,
@@ -950,7 +846,6 @@ svg.bi {
     transition: none !important;
 }
 
-/* Hinweiszeile unter eingebetteten Feeds. */
 .feedivo-branding {
     margin: .6rem 0 0;
     text-align: center;
@@ -968,8 +863,6 @@ svg.bi {
     opacity: 1;
 }
 
-/* Nur im WordPress-Plugin sichtbar: Einzelbeitrag-Ansicht und die zwei
-   Hinweise. Ohne !important, das ist Inhalt im Theme-Fluss. */
 .feedivo-single-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -983,8 +876,6 @@ svg.bi {
     display: block;
 }
 
-/* Eingebetteter Player auf der Beitragsseite: das Vorschaltbild wird beim
-   Klick gegen den iframe getauscht — vorher geht keine Anfrage hinaus. */
 .feedivo-single-embed {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -1054,8 +945,6 @@ svg.bi {
     text-align: center;
 }
 
-/* Markenfarben der Plattformen. Stehen zuletzt, damit sie gegen die gleich
-   spezifischen Ersatzhintergründe gewinnen. */
 .badge-platform-instagram { background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888) !important; }
 .badge-platform-facebook  { background: #1877f2 !important; }
 .badge-platform-threads   { background: #000000 !important; }

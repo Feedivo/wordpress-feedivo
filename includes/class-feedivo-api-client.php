@@ -1,7 +1,7 @@
 <?php
 /**
  * HTTP client for the Feedivo API: `{data, meta, errors}` envelope in, decoded
- * array or WP_Error out. Every call takes the token of one connection.
+ * array or WP_Error out.
  *
  * @package Feedivo
  */

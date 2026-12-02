@@ -67,8 +67,8 @@ final class Feedivo_Frontend {
 	}
 
 	/**
-	 * Path of the stylesheet, for every filter that takes paths or URL
-	 * fragments and matches loosely on a substring.
+	 * Path of the stylesheet, for every filter that takes paths or URL fragments
+	 * and matches loosely on a substring.
 	 *
 	 * @param mixed $excluded List of paths, as passed by the filter.
 	 * @return array
@@ -131,7 +131,6 @@ final class Feedivo_Frontend {
 
 		$embed = Feedivo_Post_Type::safe_embed_url( (string) ( $data['embed'] ?? '' ) );
 		if ( 'video' === $type && '' !== $embed ) {
-			// Click-to-load facade: no external request before the click.
 			$media .= sprintf(
 				'<a class="feedivo-embed-facade" href="%s" target="_blank" rel="noopener noreferrer" data-feedivo-embed="%s" data-feedivo-embed-title="%s">%s<span class="feedivo-embed-play" aria-hidden="true">&#9658;</span><span class="screen-reader-text">%s</span></a>',
 				esc_url( '' !== $permalink ? $permalink : $embed ),

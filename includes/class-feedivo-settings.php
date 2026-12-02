@@ -1,8 +1,7 @@
 <?php
 /**
  * Typed access to the plugin's options; the bulky ones are stored with
- * autoload=off. Connections are a map keyed by connection UUID, each with its
- * own token.
+ * autoload=off.
  *
  * @package Feedivo
  */
@@ -117,7 +116,6 @@ final class Feedivo_Settings {
 	}
 
 	public static function set_archive_disabled( bool $disabled ) {
-		// Registration reads this autoloaded option on every frontend request.
 		update_option( self::OPT_ARCHIVE_DISABLED, $disabled ? '1' : '0', true );
 	}
 
@@ -148,8 +146,7 @@ final class Feedivo_Settings {
 	}
 
 	/**
-	 * Write an option with autoload off. update_option() keeps an existing
-	 * autoload flag, so a missing option is added first.
+	 * Write an option with autoload off.
 	 *
 	 * @param string $option Option name.
 	 * @param mixed  $value  Option value.

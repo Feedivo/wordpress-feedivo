@@ -10,9 +10,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 function feedivo_uninstall_cleanup() {
-	// Large sites may need more than the default execution time.
 	if ( function_exists( 'set_time_limit' ) ) {
-		// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- see above.
+		// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- large sites need more than the default execution time.
 		set_time_limit( 0 );
 	}
 	register_post_type( 'feedivo_post', array( 'public' => false ) );

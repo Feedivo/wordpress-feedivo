@@ -1,7 +1,6 @@
 <?php
 /**
- * Elementor widget: pick a feed; appearance comes from Feedivo. Loaded only
- * from the `elementor/widgets/register` callback, where Widget_Base exists.
+ * Elementor widget: pick a feed; appearance comes from Feedivo.
  *
  * @package Feedivo
  */

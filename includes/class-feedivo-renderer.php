@@ -1,8 +1,7 @@
 <?php
 /**
  * Renders a feed from the locally synced posts, for the shortcode, the block,
- * the Elementor widget and the load-more endpoint. A style id is
- * "<family>-<variant>" and maps to container classes by convention.
+ * the Elementor widget and the load-more endpoint.
  *
  * @package Feedivo
  */
@@ -209,8 +208,6 @@ final class Feedivo_Renderer {
 
 	/**
 	 * Pinned posts first, then the feed's sort order, post ID as tie-breaker.
-	 * Join and order are built by hand, because WP_Query cannot order by the
-	 * mere presence of a meta row.
 	 *
 	 * @param WP_Term $term  Feed term.
 	 * @param int     $limit Posts per page.
@@ -321,7 +318,7 @@ final class Feedivo_Renderer {
 		$html .= $this->payload_json( $post, $data, $caption );
 
 		$html .= $thumb
-			? sprintf( '<img src="%s" alt="%s" loading="lazy">', esc_url( $thumb ), esc_attr( $this->card_alt( $post, $data ) ) )
+			? sprintf( '<img src="%s" alt="%s"%s loading="lazy">', esc_url( $thumb ), esc_attr( $this->card_alt( $post, $data ) ), $this->image_size( $post ) )
 			: '<span class="post-card__placeholder" aria-hidden="true">&#9633;</span>';
 
 		if ( $c['platform'] ) {
@@ -379,7 +376,7 @@ final class Feedivo_Renderer {
 		}
 		$html .= $this->payload_json( $post, $data, $caption );
 		$html .= $thumb
-			? sprintf( '<img src="%s" alt="%s" loading="lazy">', esc_url( $thumb ), esc_attr( $this->card_alt( $post, $data ) ) )
+			? sprintf( '<img src="%s" alt="%s"%s loading="lazy">', esc_url( $thumb ), esc_attr( $this->card_alt( $post, $data ) ), $this->image_size( $post ) )
 			: '<span class="post-card__placeholder" aria-hidden="true">&#9633;</span>';
 		if ( $c['type_icon'] ) {
 			$html .= $this->type_icon( $type );
@@ -551,13 +548,27 @@ final class Feedivo_Renderer {
 	}
 
 	/**
-	 * Alt text for a post image. In the list layout this is the media button's
-	 * only accessible name (WCAG 4.1.2).
+	 * Alt text for a post image.
 	 *
 	 * @param WP_Post              $post Synced post.
 	 * @param array<string, mixed> $data Payload meta.
 	 * @return string
 	 */
+	/**
+	 * Width and height of the card image, so the browser reserves its space before
+	 * it loads.
+	 *
+	 * @param WP_Post $post Feed post.
+	 * @return string
+	 */
+	private function image_size( WP_Post $post ) {
+		$src = wp_get_attachment_image_src( (int) get_post_thumbnail_id( $post ), 'medium_large' );
+		if ( ! $src || empty( $src[1] ) || empty( $src[2] ) ) {
+			return '';
+		}
+		return sprintf( ' width="%d" height="%d"', (int) $src[1], (int) $src[2] );
+	}
+
 	private function card_alt( WP_Post $post, array $data ) {
 		$label = $this->platform_label( (string) ( $data['platform'] ?? '' ) );
 		/* translators: date format (PHP date) used in image alt text */

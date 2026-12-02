@@ -1,8 +1,7 @@
 <?php
 /**
  * Custom post type `feedivo_post` (synced social posts, read-only) and the
- * taxonomy `feedivo_feed` (one term per Feedivo feed). The sync engine owns
- * the lifecycle; the UI cannot create, edit or delete them.
+ * taxonomy `feedivo_feed` (one term per Feedivo feed).
  *
  * @package Feedivo
  */
@@ -76,7 +75,6 @@ final class Feedivo_Post_Type {
 				),
 				'description'        => __( 'Your social media feeds from Feedivo.', 'feedivo' ),
 				'public'             => true,
-				// Disabling query and rewrite makes archive requests return a clean 404.
 				'publicly_queryable' => $archives,
 				'hierarchical'       => false,
 				'show_admin_column'  => true,
@@ -171,7 +169,6 @@ final class Feedivo_Post_Type {
 	public static function safe_embed_url( string $url ) {
 		$url = esc_url_raw( $url );
 
-		// Reject delimiters that browsers and wp_parse_url() may interpret differently.
 		if ( '' === $url || preg_match( '~[\\\\\s]~', $url ) ) {
 			return '';
 		}

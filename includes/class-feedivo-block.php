@@ -1,7 +1,6 @@
 <?php
 /**
- * Block editor integration: the "Feedivo Feed" block. Renders through the
- * shared renderer, so the output matches shortcode and Elementor widget.
+ * Block editor integration: the "Feedivo Feed" block.
  *
  * @package Feedivo
  */
