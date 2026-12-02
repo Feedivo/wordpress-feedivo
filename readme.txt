@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.0
+Stable tag: 1.19.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.19.1 =
+* Feed text follows the font size of the page around it, within readable limits, instead of the browser's base size.
 
 = 1.19.0 =
 * Clearer post titles from the first line or sentence, without hashtags, mentions or leftover emoji characters.
@@ -231,6 +234,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.19.1 =
+Feed text follows the font size of your theme.
 
 = 1.19.0 =
 Clearer titles, media details and a search engine setting. Existing posts are refreshed once; the shortcode options style, columns and limit no longer apply.

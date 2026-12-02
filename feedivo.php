@@ -3,7 +3,7 @@
  * Plugin Name:       Feedivo
  * Plugin URI:        https://feedivo.de/wordpress
  * Description:       Create fast, privacy-friendly social media feeds for Instagram, Facebook, Threads, Pinterest and YouTube. Gutenberg, Elementor and shortcode ready.
- * Version:           1.19.0
+ * Version:           1.19.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Feedivo
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FEEDIVO_VERSION', '1.19.0' );
+define( 'FEEDIVO_VERSION', '1.19.1' );
 define( 'FEEDIVO_PLUGIN_FILE', __FILE__ );
 define( 'FEEDIVO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FEEDIVO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

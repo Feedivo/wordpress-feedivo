@@ -1,3 +1,7 @@
+@property --fd-u { syntax: '<length>'; inherits: true; initial-value: 16px; }
+
+.feedivo-widget, .feed-embed, .feedivo-lightbox { --fd-u: clamp(14px, 1em, 20px); }
+
 .feed-embed {
     container-type: inline-size !important;
     container-name: feedivo !important;
@@ -141,7 +145,7 @@
     scroll-snap-align: start !important;
 }
 
-.feed-layout.feed-peek--on { --feed-peek: 3.25rem; }
+.feed-layout.feed-peek--on { --feed-peek: calc(3.25 * var(--fd-u)); }
 
 .feed-carousel-arrow {
     position: absolute !important;
@@ -151,14 +155,14 @@
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 2.25rem !important;
-    height: 2.25rem !important;
+    width: calc(2.25 * var(--fd-u)) !important;
+    height: calc(2.25 * var(--fd-u)) !important;
     padding: 0 !important;
     border: 0 !important;
     border-radius: 50% !important;
     background: #1f29338c !important;
     color: #fff !important;
-    font-size: 1.5rem !important;
+    font-size: calc(1.5 * var(--fd-u)) !important;
     line-height: 1 !important;
     cursor: pointer !important;
     transition: background-color .15s ease, opacity .15s ease !important;
@@ -167,8 +171,8 @@
 .feed-carousel-arrow[hidden] { display: none !important; }
 
 .feed-carousel-arrow:disabled { opacity: .35 !important; cursor: default !important; }
-.feed-carousel-prev { left: .4rem !important; }
-.feed-carousel-next { right: .4rem !important; }
+.feed-carousel-prev { left: calc(.4 * var(--fd-u)) !important; }
+.feed-carousel-next { right: calc(.4 * var(--fd-u)) !important; }
 
 .feed-layout--carousel.feed-variant--hero .post-card {
     flex-basis: calc(min(100%, 520px) - var(--feed-peek)) !important;
@@ -236,21 +240,21 @@
     flex-direction: column !important;
     background: none !important;
     color: var(--feed-text) !important;
-    padding: .9rem 1.1rem 1.05rem !important;
+    padding: calc(.9 * var(--fd-u)) calc(1.1 * var(--fd-u)) calc(1.05 * var(--fd-u)) !important;
 }
-.feed-variant--cards .post-card__author { font-size: .78rem !important; margin-bottom: .25rem !important; }
+.feed-variant--cards .post-card__author { font-size: calc(.78 * var(--fd-u)) !important; margin-bottom: calc(.25 * var(--fd-u)) !important; }
 .feed-variant--cards .post-card__caption {
     -webkit-line-clamp: 3 !important;
-    font-size: .88rem !important;
+    font-size: calc(.88 * var(--fd-u)) !important;
     line-height: 1.55 !important;
     text-shadow: none !important;
 }
 .feed-variant--cards .post-card__date {
     order: -1 !important;
-    margin: 0 0 .4rem !important;
+    margin: 0 0 calc(.4 * var(--fd-u)) !important;
     color: var(--feed-muted) !important;
     opacity: 1 !important;
-    font-size: .66rem !important;
+    font-size: calc(.66 * var(--fd-u)) !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: .08em !important;
@@ -295,7 +299,7 @@
 }
 .post-card:hover {
     transform: translateY(-3px) !important;
-    box-shadow: 0 .75rem 1.5rem #1f293329 !important;
+    box-shadow: 0 calc(.75 * var(--fd-u)) calc(1.5 * var(--fd-u)) #1f293329 !important;
 }
 
 .feed-variant--seamless .post-card:hover { transform: none !important; box-shadow: none !important; }
@@ -326,19 +330,19 @@ svg.bi {
     justify-content: center !important;
     width: 100% !important;
     aspect-ratio: 1 / 1 !important;
-    font-size: 2rem !important;
+    font-size: calc(2 * var(--fd-u)) !important;
     color: var(--feed-muted) !important;
 }
 
 .post-card__chip {
     position: absolute !important;
-    top: .5rem !important;
-    left: .5rem !important;
+    top: calc(.5 * var(--fd-u)) !important;
+    left: calc(.5 * var(--fd-u)) !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: .25rem !important;
-    padding: .22rem .55rem !important;
-    font-size: .7rem !important;
+    gap: calc(.25 * var(--fd-u)) !important;
+    padding: calc(.22 * var(--fd-u)) calc(.55 * var(--fd-u)) !important;
+    font-size: calc(.7 * var(--fd-u)) !important;
     font-weight: 600 !important;
     line-height: 1 !important;
     color: #fff !important;
@@ -353,14 +357,14 @@ svg.bi {
 
 .post-card__type {
     position: absolute !important;
-    top: .5rem !important;
-    right: .5rem !important;
+    top: calc(.5 * var(--fd-u)) !important;
+    right: calc(.5 * var(--fd-u)) !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 1.6rem !important;
-    height: 1.6rem !important;
-    font-size: .85rem !important;
+    width: calc(1.6 * var(--fd-u)) !important;
+    height: calc(1.6 * var(--fd-u)) !important;
+    font-size: calc(.85 * var(--fd-u)) !important;
     color: #fff !important;
     background: #1f293380 !important;
     border-radius: 999px !important;
@@ -374,39 +378,39 @@ svg.bi {
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-    padding: 2.5rem .75rem .65rem !important;
+    padding: calc(2.5 * var(--fd-u)) calc(.75 * var(--fd-u)) calc(.65 * var(--fd-u)) !important;
     text-align: left !important;
     color: #fff !important;
     background: linear-gradient(to top, var(--feed-scrim) 0%, #1f29336b 55%, #1f293300 100%) !important;
     pointer-events: none !important;
 }
-.post-card__author  { display: block !important; font-size: .72rem !important; font-weight: 700 !important; margin-bottom: .1rem !important; }
+.post-card__author  { display: block !important; font-size: calc(.72 * var(--fd-u)) !important; font-weight: 700 !important; margin-bottom: calc(.1 * var(--fd-u)) !important; }
 .post-card__caption {
     display: -webkit-box !important;
     -webkit-box-orient: vertical !important;
     -webkit-line-clamp: 2 !important;
     overflow: hidden !important;
-    font-size: .78rem !important;
+    font-size: calc(.78 * var(--fd-u)) !important;
     line-height: 1.4 !important;
     text-shadow: 0 1px 2px #1f293366 !important;
 }
 .post-card__date {
     display: block !important;
-    font-size: .68rem !important;
+    font-size: calc(.68 * var(--fd-u)) !important;
     font-weight: 500 !important;
     opacity: .78 !important;
-    margin-top: .2rem !important;
+    margin-top: calc(.2 * var(--fd-u)) !important;
     letter-spacing: .02em !important;
 }
 
 .post-card__tags {
     position: absolute !important;
-    top: .5rem !important;
-    left: .5rem !important;
-    right: 2.5rem !important;
+    top: calc(.5 * var(--fd-u)) !important;
+    left: calc(.5 * var(--fd-u)) !important;
+    right: calc(2.5 * var(--fd-u)) !important;
     display: flex !important;
     align-items: center !important;
-    gap: .3rem !important;
+    gap: calc(.3 * var(--fd-u)) !important;
     flex-wrap: wrap !important;
 }
 .post-card__tags .post-card__chip { position: static !important; }
@@ -414,12 +418,12 @@ svg.bi {
 .post-card__also {
     display: inline-flex !important;
     align-items: center !important;
-    gap: .2rem !important;
+    gap: calc(.2 * var(--fd-u)) !important;
     max-width: 100% !important;
-    font-size: .62rem !important;
+    font-size: calc(.62 * var(--fd-u)) !important;
     font-weight: 600 !important;
     line-height: 1 !important;
-    padding: .2rem .4rem !important;
+    padding: calc(.2 * var(--fd-u)) calc(.4 * var(--fd-u)) !important;
     border-radius: 999px !important;
     color: #fff !important;
     background: #1f29339e !important;
@@ -450,16 +454,16 @@ svg.bi {
 .post-card__hover-pill {
     display: inline-flex !important;
     align-items: center !important;
-    gap: .4rem !important;
-    padding: .5rem .95rem !important;
-    font-size: .78rem !important;
+    gap: calc(.4 * var(--fd-u)) !important;
+    padding: calc(.5 * var(--fd-u)) calc(.95 * var(--fd-u)) !important;
+    font-size: calc(.78 * var(--fd-u)) !important;
     font-weight: 600 !important;
     line-height: 1 !important;
     white-space: nowrap !important;
     color: var(--feed-text) !important;
     background: #fffffff0 !important;
     border-radius: 999px !important;
-    box-shadow: 0 .35rem .9rem #1f293347 !important;
+    box-shadow: 0 calc(.35 * var(--fd-u)) calc(.9 * var(--fd-u)) #1f293347 !important;
     backdrop-filter: blur(4px) !important;
     -webkit-backdrop-filter: blur(4px) !important;
     transform: translateY(8px) scale(.96) !important;
@@ -497,18 +501,18 @@ svg.bi {
 .feed-layout--list {
     display: flex !important;
     flex-direction: column !important;
-    gap: 1.5rem !important;
+    gap: calc(1.5 * var(--fd-u)) !important;
 }
 
 .post-row {
     display: flex !important;
-    gap: 1rem !important;
+    gap: calc(1 * var(--fd-u)) !important;
     align-items: flex-start !important;
     width: 100% !important;
 }
 .feed-layout--list > .post-row:not(:first-child) {
     border-top: 1px solid var(--feed-border) !important;
-    padding-top: 1.5rem !important;
+    padding-top: calc(1.5 * var(--fd-u)) !important;
 }
 .post-row__media {
     white-space: normal !important;
@@ -524,18 +528,18 @@ svg.bi {
     cursor: pointer !important;
     transition: box-shadow .15s ease !important;
 }
-.post-row__media:hover { box-shadow: 0 .5rem 1rem #1f29332e !important; }
+.post-row__media:hover { box-shadow: 0 calc(.5 * var(--fd-u)) calc(1 * var(--fd-u)) #1f29332e !important; }
 .post-row__media:focus-visible { outline: 3px solid var(--feed-accent) !important; outline-offset: 2px !important; }
-.post-row__media .post-card__type { top: .4rem !important; right: .4rem !important; }
+.post-row__media .post-card__type { top: calc(.4 * var(--fd-u)) !important; right: calc(.4 * var(--fd-u)) !important; }
 .post-row__media > img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
 .post-row__body { flex: 1 1 auto !important; min-width: 0 !important; }
 .post-row__meta {
     display: flex !important;
     align-items: center !important;
-    gap: .5rem !important;
+    gap: calc(.5 * var(--fd-u)) !important;
     flex-wrap: wrap !important;
-    margin-bottom: .35rem !important;
-    font-size: .8rem !important;
+    margin-bottom: calc(.35 * var(--fd-u)) !important;
+    font-size: calc(.8 * var(--fd-u)) !important;
     color: var(--feed-muted) !important;
 }
 .post-row__meta .post-card__chip { position: static !important; }
@@ -544,7 +548,7 @@ svg.bi {
     margin-left: auto !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: .3rem !important;
+    gap: calc(.3 * var(--fd-u)) !important;
     color: var(--feed-accent) !important;
     text-decoration: none !important;
     font-weight: 600 !important;
@@ -559,14 +563,14 @@ svg.bi {
 
 .post-row__caption {
     color: var(--feed-text) !important;
-    font-size: .95rem !important;
+    font-size: calc(.95 * var(--fd-u)) !important;
     line-height: 1.5 !important;
     white-space: pre-line !important;
     overflow-wrap: anywhere !important;
 }
 .post-row__author { font-weight: 600 !important; color: var(--feed-text) !important; }
 
-.feed-variant--timeline .post-row { flex-direction: column !important; gap: .75rem !important; }
+.feed-variant--timeline .post-row { flex-direction: column !important; gap: calc(.75 * var(--fd-u)) !important; }
 .feed-variant--timeline .post-row__media {
     flex-basis: auto !important;
     width: 100% !important;
@@ -574,11 +578,11 @@ svg.bi {
     aspect-ratio: 4 / 3 !important;
 }
 
-.feed-loadmore-wrap { text-align: center !important; margin-top: 1.25rem !important; }
+.feed-loadmore-wrap { text-align: center !important; margin-top: calc(1.25 * var(--fd-u)) !important; }
 
 .feed-loadmore {
     display: inline-block !important;
-    padding: .55rem 1.4rem !important;
+    padding: calc(.55 * var(--fd-u)) calc(1.4 * var(--fd-u)) !important;
     border: 1px solid var(--feed-accent, #40b8a9) !important;
     border-radius: 999px !important;
     background: transparent !important;
@@ -603,7 +607,7 @@ svg.bi {
     align-items: center !important;
     justify-content: center !important;
 
-    padding: 3.5rem .75rem .75rem !important;
+    padding: calc(3.5 * var(--fd-u)) calc(.75 * var(--fd-u)) calc(.75 * var(--fd-u)) !important;
     background: #0f1216e0 !important;
 }
 .feedivo-lightbox[hidden] { display: none !important; }
@@ -617,9 +621,9 @@ svg.bi {
     max-height: 100% !important;
     background: var(--feed-card-bg, #fff) !important;
 
-    border-radius: var(--feed-radius, 1rem) !important;
+    border-radius: var(--feed-radius, calc(1 * var(--fd-u))) !important;
     overflow: hidden !important;
-    box-shadow: 0 1.5rem 4rem #00000073 !important;
+    box-shadow: 0 calc(1.5 * var(--fd-u)) calc(4 * var(--fd-u)) #00000073 !important;
 }
 
 .feedivo-lightbox-media {
@@ -697,12 +701,12 @@ svg.bi {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 4.5rem !important;
-    height: 4.5rem !important;
+    width: calc(4.5 * var(--fd-u)) !important;
+    height: calc(4.5 * var(--fd-u)) !important;
     border-radius: 50% !important;
     background: #0000008c !important;
     color: #fff !important;
-    font-size: 2rem !important;
+    font-size: calc(2 * var(--fd-u)) !important;
     line-height: 1 !important;
     text-decoration: none !important;
     transition: background-color .15s ease, transform .15s ease !important;
@@ -723,7 +727,7 @@ svg.bi {
     display: flex !important;
     flex-direction: column !important;
     min-height: 100% !important;
-    padding: 1.25rem !important;
+    padding: calc(1.25 * var(--fd-u)) !important;
     color: var(--feed-text, #1f2933) !important;
 }
 
@@ -731,10 +735,10 @@ svg.bi {
     align-self: flex-start !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: .3rem !important;
-    margin-bottom: .75rem !important;
-    padding: .3rem .6rem !important;
-    font-size: .75rem !important;
+    gap: calc(.3 * var(--fd-u)) !important;
+    margin-bottom: calc(.75 * var(--fd-u)) !important;
+    padding: calc(.3 * var(--fd-u)) calc(.6 * var(--fd-u)) !important;
+    font-size: calc(.75 * var(--fd-u)) !important;
     font-weight: 600 !important;
     line-height: 1 !important;
     color: #fff !important;
@@ -746,8 +750,8 @@ svg.bi {
 
 .feedivo-lightbox-author {
     display: block !important;
-    margin-bottom: .35rem !important;
-    font-size: .85rem !important;
+    margin-bottom: calc(.35 * var(--fd-u)) !important;
+    font-size: calc(.85 * var(--fd-u)) !important;
     font-weight: 600 !important;
     color: var(--feed-text, #1f2933) !important;
 }
@@ -755,13 +759,13 @@ svg.bi {
 
 .feedivo-lightbox-caption {
     white-space: pre-line !important;
-    margin: 0 0 .75rem !important;
-    font-size: .9rem !important;
+    margin: 0 0 calc(.75 * var(--fd-u)) !important;
+    font-size: calc(.9 * var(--fd-u)) !important;
     line-height: 1.5 !important;
 }
 .feedivo-lightbox-date {
-    margin-bottom: 1rem !important;
-    font-size: .8rem !important;
+    margin-bottom: calc(1 * var(--fd-u)) !important;
+    font-size: calc(.8 * var(--fd-u)) !important;
     color: var(--feed-muted, #6b7785) !important;
 }
 
@@ -769,13 +773,13 @@ svg.bi {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: .4rem !important;
+    gap: calc(.4 * var(--fd-u)) !important;
     margin-top: auto !important;
-    padding: .5rem .9rem !important;
+    padding: calc(.5 * var(--fd-u)) calc(.9 * var(--fd-u)) !important;
     border: 1px solid var(--feed-accent, #40b8a9) !important;
-    border-radius: .5rem !important;
+    border-radius: calc(.5 * var(--fd-u)) !important;
     color: var(--feed-accent, #40b8a9) !important;
-    font-size: .85rem !important;
+    font-size: calc(.85 * var(--fd-u)) !important;
     font-weight: 600 !important;
     text-decoration: none !important;
     transition: background-color .15s ease, color .15s ease !important;
@@ -785,19 +789,19 @@ svg.bi {
 
 .feedivo-lightbox-close {
     position: fixed !important;
-    top: max(.5rem, env(safe-area-inset-top)) !important;
-    right: max(.5rem, env(safe-area-inset-right)) !important;
+    top: max(calc(.5 * var(--fd-u)), env(safe-area-inset-top)) !important;
+    right: max(calc(.5 * var(--fd-u)), env(safe-area-inset-right)) !important;
     z-index: 3 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 2.5rem !important;
-    height: 2.5rem !important;
+    width: calc(2.5 * var(--fd-u)) !important;
+    height: calc(2.5 * var(--fd-u)) !important;
     border: 0 !important;
     border-radius: 50% !important;
     background: #fff !important;
     color: #1f2933 !important;
-    font-size: 1.25rem !important;
+    font-size: calc(1.25 * var(--fd-u)) !important;
     line-height: 1 !important;
     cursor: pointer !important;
     box-shadow: 0 1px 4px #0000004d !important;
@@ -807,10 +811,10 @@ svg.bi {
     .feedivo-lightbox { padding: 24px !important; }
     .feedivo-lightbox-close {
         position: absolute !important;
-        top: .6rem !important;
-        right: .6rem !important;
-        width: 2rem !important;
-        height: 2rem !important;
+        top: calc(.6 * var(--fd-u)) !important;
+        right: calc(.6 * var(--fd-u)) !important;
+        width: calc(2 * var(--fd-u)) !important;
+        height: calc(2 * var(--fd-u)) !important;
     }
     .feedivo-lightbox-inner {
         flex-direction: row !important;
@@ -847,9 +851,9 @@ svg.bi {
 }
 
 .feedivo-branding {
-    margin: .6rem 0 0;
+    margin: calc(.6 * var(--fd-u)) 0 0;
     text-align: center;
-    font-size: .75rem;
+    font-size: calc(.75 * var(--fd-u));
     line-height: 1.4;
 }
 .feedivo-branding a {
@@ -945,10 +949,10 @@ svg.bi {
 }
 
 .feedivo-paused-notice {
-    margin-bottom: .75rem;
-    padding: .6rem 1rem;
+    margin-bottom: calc(.75 * var(--fd-u));
+    padding: calc(.6 * var(--fd-u)) calc(1 * var(--fd-u));
     border: 1px solid #e5e7eb;
-    border-radius: .75rem;
+    border-radius: calc(.75 * var(--fd-u));
     background: #f8fafc;
     color: #5b6670;
     font-size: .85em;
