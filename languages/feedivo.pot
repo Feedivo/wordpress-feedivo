@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T20:24:56+00:00\n"
-"Project-Id-Version: Feedivo 1.19.1\n"
+"POT-Creation-Date: 2026-12-14T22:52:26+00:00\n"
+"Project-Id-Version: Feedivo 1.19.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/feedivo\n"
 "X-Domain: feedivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -175,6 +175,8 @@ msgstr ""
 #: includes/class-feedivo-admin-page.php:397
 #: includes/class-feedivo-elementor-widget.php:46
 #: includes/class-feedivo-elementor-widget.php:54
+#: assets/js/feedivo-block.js:98
+#: assets/js/feedivo-block.js:112
 msgid "Feed"
 msgstr ""
 
@@ -377,10 +379,13 @@ msgstr ""
 
 #: includes/class-feedivo-elementor-widget.php:19
 #: includes/class-feedivo-post-type.php:74
+#: assets/js/feedivo-block.js:123
+#: assets/js/feedivo-block.js:148
 msgid "Feedivo Feed"
 msgstr ""
 
 #: includes/class-feedivo-elementor-widget.php:58
+#: assets/js/feedivo-block.js:104
 msgid "Choose the design and content for this feed in Feedivo."
 msgstr ""
 
@@ -389,44 +394,45 @@ msgid "Choose a Feedivo feed in the widget settings."
 msgstr ""
 
 #: includes/class-feedivo-elementor-widget.php:88
+#: assets/js/feedivo-block.js:19
 msgid "— Select a feed —"
 msgstr ""
 
-#: includes/class-feedivo-frontend.php:52
+#: includes/class-feedivo-frontend.php:51
 msgid "View original post"
 msgstr ""
 
 #. translators: %s: platform name (Instagram/Facebook/Threads)
 #. translators: %s: platform name
-#: includes/class-feedivo-frontend.php:54
-#: includes/class-feedivo-frontend.php:206
+#: includes/class-feedivo-frontend.php:53
+#: includes/class-feedivo-frontend.php:205
 #, php-format
 msgid "View on %s"
 msgstr ""
 
-#: includes/class-feedivo-frontend.php:55
+#: includes/class-feedivo-frontend.php:54
 msgid "Loading…"
 msgstr ""
 
-#: includes/class-feedivo-frontend.php:56
-#: includes/class-feedivo-frontend.php:177
+#: includes/class-feedivo-frontend.php:55
+#: includes/class-feedivo-frontend.php:176
 msgid "Play video"
 msgstr ""
 
-#: includes/class-feedivo-frontend.php:58
+#: includes/class-feedivo-frontend.php:57
 msgid "Post"
 msgstr ""
 
-#: includes/class-feedivo-frontend.php:59
+#: includes/class-feedivo-frontend.php:58
 msgid "Image"
 msgstr ""
 
 #. translators: joins a position and a total, as in "Image 2 of 5"
-#: includes/class-feedivo-frontend.php:61
+#: includes/class-feedivo-frontend.php:60
 msgid "of"
 msgstr ""
 
-#: includes/class-feedivo-frontend.php:190
+#: includes/class-feedivo-frontend.php:189
 msgid "Watch video on the original platform"
 msgstr ""
 
@@ -555,6 +561,22 @@ msgstr ""
 #: includes/class-feedivo-sync.php:311
 #, php-format
 msgid "Feed %s: unexpected response from the Feedivo API."
+msgstr ""
+
+#: assets/js/feedivo-block.js:124
+msgid "Connect this website to Feedivo to choose one of your social media feeds."
+msgstr ""
+
+#: assets/js/feedivo-block.js:130
+msgid "Open Feedivo settings"
+msgstr ""
+
+#: assets/js/feedivo-block.js:150
+msgid "This feed is not available. Update your content or choose another feed."
+msgstr ""
+
+#: assets/js/feedivo-block.js:151
+msgid "Choose a social media feed to display."
 msgstr ""
 
 #: blocks/feed/block.json

@@ -523,7 +523,6 @@
 
 		var body = new FormData();
 		body.append('action', 'feedivo_load_more');
-		body.append('nonce', settings.nonce || '');
 		body.append('term', wrap.getAttribute('data-feedivo-term') || '0');
 		body.append('page', String(page));
 
@@ -531,18 +530,11 @@
 			.then(function (response) { return response.json(); })
 			.then(function (result) {
 				if (!result || !result.success) {
-
-					if (result && result.data && result.data.code === 'nonce_expired' && !sessionStorage.getItem('feedivoReloaded')) {
-						sessionStorage.setItem('feedivoReloaded', '1');
-						window.location.reload();
-						return;
-					}
 					button.disabled = false;
 					button.textContent = label;
 					return;
 				}
 
-				sessionStorage.removeItem('feedivoReloaded');
 				wrap.querySelector('.feedivo-items').insertAdjacentHTML('beforeend', result.data.html || '');
 				wrap.setAttribute('data-feedivo-page', String(page));
 

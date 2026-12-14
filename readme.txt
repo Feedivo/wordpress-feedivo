@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.1
+Stable tag: 1.19.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.19.2 =
+* Fixed "Load more" not responding on pages served from a cache.
 
 = 1.19.1 =
 * Feed text follows the font size of the page around it, within readable limits, instead of the browser's base size.
@@ -234,6 +237,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.19.2 =
+Fixes "Load more" on cached pages.
 
 = 1.19.1 =
 Feed text follows the font size of your theme.

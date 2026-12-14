@@ -47,7 +47,6 @@ final class Feedivo_Frontend {
 			'feedivoFront',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'feedivo_front' ),
 				'i18n'    => array(
 					'viewOriginal' => __( 'View original post', 'feedivo' ),
 					/* translators: %s: platform name (Instagram/Facebook/Threads) */

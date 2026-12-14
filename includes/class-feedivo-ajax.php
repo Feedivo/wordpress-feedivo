@@ -16,14 +16,14 @@ final class Feedivo_Ajax {
 		add_action( 'wp_ajax_nopriv_feedivo_load_more', array( __CLASS__, 'load_more' ) );
 	}
 
+	/**
+	 * Public and read-only, so it takes no nonce: one printed into a cached page expires with it.
+	 */
 	public static function load_more() {
-
-		if ( ! check_ajax_referer( 'feedivo_front', 'nonce', false ) ) {
-			wp_send_json_error( array( 'code' => 'nonce_expired' ), 403 );
-		}
-
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- read-only request for public feed items; both values are cast to integers.
 		$term_id = isset( $_POST['term'] ) ? (int) $_POST['term'] : 0;
 		$page    = isset( $_POST['page'] ) ? max( 1, (int) $_POST['page'] ) : 1;
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		$renderer = new Feedivo_Renderer();
 		$term     = $renderer->resolve_term( $term_id );
