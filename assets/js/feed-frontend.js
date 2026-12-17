@@ -102,7 +102,12 @@
 	function renderGallery(box) {
 		var img = box.querySelector('.feedivo-lightbox-media > img');
 		var count = box.querySelector('.feedivo-lightbox-count');
-		img.src = gallery.urls[gallery.index] || '';
+		var url = gallery.urls[gallery.index] || '';
+		if (url) {
+			img.src = url;
+		} else {
+			img.removeAttribute('src');
+		}
 
 		var alt = gallery.alt || i18n('post', 'Beitrag');
 		img.alt = gallery.urls.length > 1
@@ -165,6 +170,24 @@
 		if (!gallery.urls.length) {
 			gallery.urls = [(isVideo ? (d.thumbnail || d.media) : (d.media || d.thumbnail)) || ''];
 		}
+		gallery.urls = gallery.urls.filter(function (u) { return typeof u === 'string' && u !== ''; });
+
+		var videoUrl = d.video || '';
+		var embedUrl = /^https:\/\//i.test(d.embed || '') ? d.embed : '';
+		var textOnly = !embedUrl && !(isVideo && videoUrl) && !gallery.urls.length;
+		var mediaBox = box.querySelector('.feedivo-lightbox-media');
+		var inner = box.querySelector('.feedivo-lightbox-inner');
+		if (textOnly) {
+			mediaBox.style.setProperty('display', 'none', 'important');
+			inner.style.setProperty('width', 'min(560px, 94vw)', 'important');
+			inner.style.setProperty('height', 'auto', 'important');
+			inner.style.setProperty('max-height', '100%', 'important');
+		} else {
+			mediaBox.style.removeProperty('display');
+			inner.style.removeProperty('width');
+			inner.style.removeProperty('height');
+			inner.style.removeProperty('max-height');
+		}
 
 		var multiple = gallery.urls.length > 1;
 		box.querySelector('.feedivo-lightbox-prev').hidden = !multiple;
@@ -199,8 +222,6 @@
 		var video = box.querySelector('.feedivo-lightbox-video');
 		var embedBox = box.querySelector('.feedivo-lightbox-embed');
 		var img = box.querySelector('.feedivo-lightbox-media > img');
-		var videoUrl = d.video || '';
-		var embedUrl = /^https:\/\//i.test(d.embed || '') ? d.embed : '';
 		embedBox.hidden = true;
 		embedBox.innerHTML = '';
 		if (embedUrl) {
@@ -234,8 +255,8 @@
 		} else {
 			video.hidden = true;
 			video.removeAttribute('src');
-			img.hidden = false;
-			if (isVideo && permalink) {
+			img.hidden = textOnly;
+			if (isVideo && permalink && !textOnly) {
 				play.href = permalink;
 				play.hidden = false;
 			} else {

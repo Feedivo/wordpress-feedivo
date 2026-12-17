@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.2
+Stable tag: 1.19.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.19.3 =
+* Fixed posts without an image or video showing a broken image in the lightbox.
 
 = 1.19.2 =
 * Fixed "Load more" not responding on pages served from a cache.
@@ -237,6 +240,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.19.3 =
+Fixes text-only posts in the lightbox.
 
 = 1.19.2 =
 Fixes "Load more" on cached pages.
