@@ -295,9 +295,9 @@ final class Feedivo_Renderer {
 		$thumb     = get_the_post_thumbnail_url( $post, 'medium_large' );
 
 		if ( $lightbox ) {
-			$html = '<button type="button" class="post-card" data-feedivo-lightbox>';
+			$html = '<button type="button" class="' . $this->card_class( $post ) . '" data-feedivo-lightbox>';
 		} else {
-			$html = sprintf( '<a class="post-card" href="%s">', esc_url( (string) get_permalink( $post ) ) );
+			$html = sprintf( '<a class="%s" href="%s">', $this->card_class( $post ), esc_url( (string) get_permalink( $post ) ) );
 		}
 
 		$html .= $this->payload_json( $post, $data, $caption );
@@ -458,10 +458,22 @@ final class Feedivo_Renderer {
 	}
 
 	private function caption_excerpt( string $caption ) {
-		if ( function_exists( 'mb_strimwidth' ) ) {
-			return mb_strimwidth( $caption, 0, 90, '…' );
+		$text = trim( (string) preg_replace( '/\s+/u', ' ', $caption ) );
+		if ( ! function_exists( 'mb_strimwidth' ) ) {
+			return wp_html_excerpt( $text, 180, '…' );
 		}
-		return strlen( $caption ) > 90 ? substr( $caption, 0, 89 ) . '…' : $caption;
+		if ( mb_strwidth( $text ) <= 180 ) {
+			return $text;
+		}
+
+		$cut  = mb_strimwidth( $text, 0, 180 );
+		$next = mb_substr( $text, mb_strlen( $cut ), 1 );
+		$word = mb_strrpos( $cut, ' ' );
+		if ( ' ' !== $next && false !== $word ) {
+			$cut = mb_substr( $cut, 0, $word );
+		}
+
+		return preg_replace( '/[\s,;:.–—-]+$/u', '', $cut ) . '…';
 	}
 
 	private function caption_text( WP_Post $post ) {
@@ -535,6 +547,18 @@ final class Feedivo_Renderer {
 			return '';
 		}
 		return sprintf( ' width="%d" height="%d"', (int) $src[1], (int) $src[2] );
+	}
+
+	/**
+	 * Card classes. Images clearly wider than tall are marked, so flat tiles show less text.
+	 *
+	 * @param WP_Post $post Feed post.
+	 * @return string
+	 */
+	private function card_class( WP_Post $post ) {
+		$src  = wp_get_attachment_image_src( (int) get_post_thumbnail_id( $post ), 'medium_large' );
+		$wide = $src && ! empty( $src[2] ) && $src[1] / $src[2] > 1.25;
+		return $wide ? 'post-card post-card--wide' : 'post-card';
 	}
 
 }

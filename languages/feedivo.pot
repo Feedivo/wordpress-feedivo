@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T22:52:26+00:00\n"
-"Project-Id-Version: Feedivo 1.19.3\n"
+"POT-Creation-Date: 2026-12-19T23:41:18+00:00\n"
+"Project-Id-Version: Feedivo 1.19.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/feedivo\n"
 "X-Domain: feedivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -548,7 +548,7 @@ msgstr ""
 
 #: includes/class-feedivo-renderer.php:385
 #: includes/class-feedivo-renderer.php:392
-#: includes/class-feedivo-renderer.php:491
+#: includes/class-feedivo-renderer.php:503
 msgid "View post"
 msgstr ""
 

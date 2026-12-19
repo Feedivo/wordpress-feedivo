@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.3
+Stable tag: 1.19.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,10 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.19.4 =
+* Card images stay in place when a post has little or no text, and the hover effect matches the image.
+* Small tiles show less text, carousel arrows line up with the images, and hover effects stay off on touch screens.
 
 = 1.19.3 =
 * Fixed posts without an image or video showing a broken image in the lightbox.
@@ -240,6 +244,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.19.4 =
+Tidier feed cards, hover effects and small tiles.
 
 = 1.19.3 =
 Fixes text-only posts in the lightbox.

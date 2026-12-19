@@ -418,10 +418,26 @@
 				return target;
 			}
 
+			var placed = false;
+			function placeArrows() {
+				var top = wrap.getBoundingClientRect().top;
+				var middle = Infinity;
+				Array.prototype.forEach.call(track.querySelectorAll('.post-card'), function (card) {
+					var media = card.querySelector('img, .post-card__placeholder');
+					var box = media ? media.getBoundingClientRect() : null;
+					if (box && box.height > 0) { middle = Math.min(middle, box.top + box.height / 2 - top); }
+				});
+				if (middle === Infinity) { return; }
+				placed = true;
+				prev.style.setProperty('top', Math.round(middle) + 'px', 'important');
+				next.style.setProperty('top', Math.round(middle) + 'px', 'important');
+			}
+
 			function overflowing() { return track.scrollWidth > track.clientWidth + SNAP_EDGE; }
 
 			function updateArrows() {
 				var on = overflowing();
+				if (!placed) { placeArrows(); }
 				prev.hidden = next.hidden = !on;
 				prev.disabled = !on || snapTarget(-1) === null;
 				next.disabled = !on || snapTarget(1) === null;
@@ -433,7 +449,7 @@
 				queued = true;
 				requestAnimationFrame(function () { queued = false; updateArrows(); });
 			}
-			function remeasure() { positions = null; queueArrows(); }
+			function remeasure() { positions = null; placed = false; queueArrows(); }
 
 			track.addEventListener('scroll', queueArrows, { passive: true });
 
