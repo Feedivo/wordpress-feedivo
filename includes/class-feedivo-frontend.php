@@ -1,7 +1,6 @@
 <?php
 /**
- * Frontend glue: asset registration/enqueueing and the singular view of a
- * synced post (via `the_content` — theme-safe, no template override).
+ * Registers and enqueues the assets and renders the singular view of a synced post.
  *
  * @package Feedivo
  */
@@ -103,8 +102,7 @@ final class Feedivo_Frontend {
 	}
 
 	/**
-	 * Path of the stylesheet, for every filter that takes paths or URL fragments
-	 * and matches loosely on a substring.
+	 * Adds the stylesheet path to a filter's list of excluded paths.
 	 *
 	 * @param mixed $excluded List of paths, as passed by the filter.
 	 * @return array

@@ -42,8 +42,7 @@ final class Feedivo_Admin_Page {
 	}
 
 	/**
-	 * "Settings" in front of Deactivate/Delete on the Plugins screen — the first
-	 * place a user looks after activating.
+	 * Adds a "Settings" link in front of Deactivate/Delete on the Plugins screen.
 	 *
 	 * @param string[] $links Existing action links.
 	 * @return string[]

@@ -604,8 +604,7 @@ final class Feedivo_Sync {
 	}
 
 	/**
-	 * Caption without emoji and their joiners, keycaps and variation selectors,
-	 * which would otherwise end up percent-encoded in the slug.
+	 * Removes emoji, their joiners, keycaps and variation selectors from a caption.
 	 *
 	 * @param string $text Raw caption or line.
 	 * @return string

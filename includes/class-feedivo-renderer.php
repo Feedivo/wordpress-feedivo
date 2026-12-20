@@ -328,7 +328,7 @@ final class Feedivo_Renderer {
 				$html .= '<span class="post-card__author">@' . esc_html( $author ) . '</span>';
 			}
 			if ( $show_caption ) {
-				$html .= '<span class="post-card__caption">' . esc_html( $this->caption_excerpt( $caption ) ) . '</span>';
+				$html .= '<span class="post-card__caption">' . esc_html( $this->caption_excerpt( $caption, $thumb ? 180 : 360 ) ) . '</span>';
 			}
 			if ( $show_date ) {
 				$html .= '<span class="post-card__date">' . esc_html( $date ) . '</span>';
@@ -353,7 +353,7 @@ final class Feedivo_Renderer {
 		$date      = get_the_date( __( 'j M Y', 'feedivo' ), $post );
 		$thumb     = get_the_post_thumbnail_url( $post, 'medium_large' );
 
-		$html = '<article class="post-row">';
+		$html = '<article class="post-row' . ( $thumb ? '' : ' post-row--text' ) . '">';
 
 		if ( $lightbox ) {
 			$html .= '<button type="button" class="post-row__media" data-feedivo-lightbox>';
@@ -457,16 +457,17 @@ final class Feedivo_Renderer {
 		return count( $urls ) > 1 ? $urls : array();
 	}
 
-	private function caption_excerpt( string $caption ) {
-		$text = trim( (string) preg_replace( '/\s+/u', ' ', $caption ) );
+	private function caption_excerpt( string $caption, int $width = 180 ) {
+		$text = (string) preg_replace( '/(?<=[\p{L}\p{N}])[ \t]*\R[ \t]*\R/u', '. ', $caption );
+		$text = trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
 		if ( ! function_exists( 'mb_strimwidth' ) ) {
-			return wp_html_excerpt( $text, 180, '…' );
+			return wp_html_excerpt( $text, $width, '…' );
 		}
-		if ( mb_strwidth( $text ) <= 180 ) {
+		if ( mb_strwidth( $text ) <= $width ) {
 			return $text;
 		}
 
-		$cut  = mb_strimwidth( $text, 0, 180 );
+		$cut  = mb_strimwidth( $text, 0, $width );
 		$next = mb_substr( $text, mb_strlen( $cut ), 1 );
 		$word = mb_strrpos( $cut, ' ' );
 		if ( ' ' !== $next && false !== $word ) {
@@ -478,7 +479,7 @@ final class Feedivo_Renderer {
 
 	private function caption_text( WP_Post $post ) {
 		$html = (string) $post->post_content;
-		$html = preg_replace( '/<br\s*\/?>/i', "\n", $html );
+		$html = preg_replace( '/<br\s*\/?>\s*/i', "\n", $html );
 		$html = preg_replace( '/<\/p>\s*<p[^>]*>/i', "\n\n", $html );
 
 		$text = wp_strip_all_tags( $html );
@@ -550,13 +551,16 @@ final class Feedivo_Renderer {
 	}
 
 	/**
-	 * Card classes. Images clearly wider than tall are marked, so flat tiles show less text.
+	 * Card classes: wide images get post-card--wide, posts without an image post-card--text.
 	 *
 	 * @param WP_Post $post Feed post.
 	 * @return string
 	 */
 	private function card_class( WP_Post $post ) {
-		$src  = wp_get_attachment_image_src( (int) get_post_thumbnail_id( $post ), 'medium_large' );
+		$src = wp_get_attachment_image_src( (int) get_post_thumbnail_id( $post ), 'medium_large' );
+		if ( ! $src ) {
+			return 'post-card post-card--text';
+		}
 		$wide = $src && ! empty( $src[2] ) && $src[1] / $src[2] > 1.25;
 		return $wide ? 'post-card post-card--wide' : 'post-card';
 	}

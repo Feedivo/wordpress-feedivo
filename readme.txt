@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.4
+Stable tag: 1.19.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,12 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.19.5 =
+* Posts without an image appear as text cards in every layout, with more of their text.
+* List layouts show each post as a card across the full width, and the timeline shows posts in a centered column.
+* Fixed thin lines between posts in seamless masonry and doubled line breaks in captions.
+* On cards, the title of a website post is now separated from the text that follows.
 
 = 1.19.4 =
 * Card images stay in place when a post has little or no text, and the hover effect matches the image.
@@ -244,6 +250,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.19.5 =
+Text cards for posts without an image and redesigned lists.
 
 = 1.19.4 =
 Tidier feed cards, hover effects and small tiles.

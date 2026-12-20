@@ -109,8 +109,7 @@ final class Feedivo_Media {
 	}
 
 	/**
-	 * Title and description from the post, alt text from platform and date. An
-	 * alt text promises what the image shows, and a caption rarely does.
+	 * Sets title and description from the post and alt text from platform and date.
 	 *
 	 * @param int        $post_id     Synced post.
 	 * @param array<int> $gallery_ids Image attachments in order.
@@ -191,8 +190,7 @@ final class Feedivo_Media {
 	}
 
 	/**
-	 * Only the sizes feeds and post pages use; every other registered size would
-	 * cost disk space and processing time for nothing.
+	 * Limits the generated image sizes to those feeds and post pages use.
 	 *
 	 * @param array $sizes Size definitions WordPress is about to generate.
 	 * @return array
