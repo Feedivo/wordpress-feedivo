@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.5
+Stable tag: 1.19.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.19.6 =
+* Fixed the lightbox close button covering the first line of text and losing its round shape with some themes.
 
 = 1.19.5 =
 * Posts without an image appear as text cards in every layout, with more of their text.
@@ -250,6 +253,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.19.6 =
+Fixes the lightbox close button with some themes.
 
 = 1.19.5 =
 Text cards for posts without an image and redesigned lists.

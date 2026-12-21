@@ -830,6 +830,10 @@ div.post-row__media:hover { box-shadow: none !important; }
     z-index: 2 !important;
     width: 36px !important;
     height: 36px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     border: 0 !important;
     border-radius: 50% !important;
     background: #0000008c !important;
@@ -960,12 +964,19 @@ div.post-row__media:hover { box-shadow: none !important; }
     justify-content: center !important;
     width: calc(2.5 * var(--fd-u)) !important;
     height: calc(2.5 * var(--fd-u)) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     border: 0 !important;
     border-radius: 50% !important;
     background: #fff !important;
     color: #1f2933 !important;
     font-size: calc(1.25 * var(--fd-u)) !important;
+    font-weight: 400 !important;
     line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
     cursor: pointer !important;
     box-shadow: 0 1px 4px #0000004d !important;
 }
@@ -990,6 +1001,7 @@ div.post-row__media:hover { box-shadow: none !important; }
     .feedivo-lightbox-media > video { height: 100% !important; max-height: none !important; }
     .feedivo-lightbox-embed { max-height: 100% !important; }
     .feedivo-lightbox-details { flex: 1 1 0 !important; min-width: 0 !important; height: 100% !important; }
+    .feedivo-lightbox-details-inner:has(> .feedivo-lightbox-badge[hidden]) { padding-top: calc(3.25 * var(--fd-u)) !important; }
 }
 
 .feed-embed img.emoji,
