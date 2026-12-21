@@ -4,7 +4,7 @@ Tags: instagram feed, facebook feed, social media feed, youtube feed, elementor
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.6
+Stable tag: 1.19.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Terms of Service: https://feedivo.de/agb
 Privacy Policy: https://feedivo.de/datenschutz
 
 == Changelog ==
+
+= 1.19.7 =
+* The settings page now warns you when automatic updates have stopped running and shows when the next one was due.
 
 = 1.19.6 =
 * Fixed the lightbox close button covering the first line of text and losing its round shape with some themes.
@@ -253,6 +256,9 @@ Privacy Policy: https://feedivo.de/datenschutz
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.19.7 =
+Shows a warning when automatic updates have stopped running.
 
 = 1.19.6 =
 Fixes the lightbox close button with some themes.

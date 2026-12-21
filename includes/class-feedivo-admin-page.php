@@ -522,6 +522,23 @@ final class Feedivo_Admin_Page {
 					</details>
 				</div>
 			<?php endif; ?>
+			<?php
+			// The event repeats every five minutes, so an hour overdue means scheduled tasks are not running.
+			$overdue = $next_cron && (int) $next_cron < time() - HOUR_IN_SECONDS;
+			?>
+			<?php if ( $overdue ) : ?>
+				<div class="notice notice-warning inline">
+					<p>
+						<?php
+						printf(
+							/* translators: %s: date and time the automatic update was due */
+							esc_html__( 'Automatic updates are not running. The next one was due on %s. Click “Update now” to update right away. If this keeps happening, ask your hosting provider to check that WordPress scheduled tasks (WP-Cron) run on your site.', 'feedivo' ),
+							esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $next_cron ) )
+						);
+						?>
+					</p>
+				</div>
+			<?php else : ?>
 			<p class="description">
 				<?php
 				if ( $next_cron ) {
@@ -535,6 +552,7 @@ final class Feedivo_Admin_Page {
 				}
 				?>
 			</p>
+			<?php endif; ?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php wp_nonce_field( 'feedivo_sync_now' ); ?>
 				<input type="hidden" name="action" value="feedivo_sync_now">
